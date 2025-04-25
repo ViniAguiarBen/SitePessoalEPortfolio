@@ -18,23 +18,31 @@
     <header class="flex justify-between items-center p-6 dark:border-gray-800">
       <h1 class="text-xl font-bold">viniaguiar.com.br</h1>
     </header>
-
-    <main class="max-w-6xl mx-auto px-4 py-16">
+    <main class="max-w-6xl mx-auto px-4 py-10">
       <section class="text-center">
         <h2 class="text-8xl font-semibold">Vini Aguiar</h2>
-        <p class="text-3xl mt-4 font-light">Desenvolvedor Full Stack</p>
-        <a href="#curriculo" class="inline-block mt-6 px-6 py-2 border border-black dark:border-white rounded hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">Ver Currículo</a>
+        <p class="text-3xl mt-6 font-light">Desenvolvedor Full Stack</p>
       </section>
 
       <section id="sobre" class="mt-12 rounded grid md:grid-cols-4 items-center">
         <div class="rounded-xl border border-white h-full p-8 text-center">
-            <div class="w-32 h-32 flex overflow-hidden justify-center mx-auto bg-gray-100 rounded-full dark:bg-gray-600"></div>
+            <div class="w-32 h-32 mx-auto rounded-full overflow-hidden">
+                <img src="{{asset('imgs/vini.webp')}}" alt="Foto de Vinicius" class="object-cover w-full h-full" />
+            </div>
             <h3 class="text-2xl font-semibold mt-2 mb-2">Vinicius de Aguiar Benvinda</h3>
             <p>Amo música, programação e um bom café.</p>
         </div>
         <div class="rounded-xl border-t border-r border-b border-white col-span-2 h-full mr-2 p-8 text-start">
             <h3 class="text-2xl font-semibold mb-4">Sobre Mim</h3>
-            <p>Amo dev Junior especializado em Laravel, APIs, AI e Flutter. Curto música, acsto e música.</p>
+            <p class="mb-3">
+                Sou desenvolvedor Full Stack com foco em resolver problemas com código limpo, soluções escaláveis e entregas eficientes. Tenho mais de 6 anos de experiência com Laravel, Flutter, n8n e APIs como OpenAI e Asaas.
+            </p>
+            <p class="mb-3">
+                Trabalho com sistemas web, automações e apps sob demanda. Também atuo com infraestrutura usando Docker e servidores Linux.
+            </p>
+            <p>
+                Curto transformar ideias em soluções reais, com agilidade, responsabilidade e paixão por tecnologia.
+            </p>
         </div>
         <div class="rounded-xl border border-white ml-2 h-full p-8 text-start">
             <h3 class="text-2xl font-semibold mb-4">Currículo</h3>
@@ -58,34 +66,6 @@
 
                 </div>
             </div>
-        </div>
-      </section>
-
-      <section id="projetos" class="mt-24">
-        <h3 class="text-2xl font-semibold mb-6">Projetos</h3>
-        <div class="grid md:grid-cols-3 gap-4">
-          <div class="border p-4 rounded">
-            <h4 class="font-bold">Sistema de Gestão</h4>
-            <span class="text-sm text-gray-500">Laravel</span>
-          </div>
-          <div class="border p-4 rounded">
-            <h4 class="font-bold">Aplicativo de Tarefas</h4>
-            <span class="text-sm text-gray-500">Flutter</span>
-          </div>
-          <div class="border p-4 rounded">
-            <h4 class="font-bold">API de Machine Learning</h4>
-            <span class="text-sm text-gray-500">Python, API</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="contato" class="mt-24">
-        <h3 class="text-2xl font-semibold mb-4">Contato</h3>
-        <div class="flex space-x-4">
-          <a href="mailto:viniciusaguiarbenvinda@gmail.com" class="hover:underline">Email</a>
-          <a href="https://github.com/" class="hover:underline">GitHub</a>
-          <a href="https://linkedin.com/" class="hover:underline">LinkedIn</a>
-          <a href="tel:+5561991464831" class="hover:underline">Telefone</a>
         </div>
       </section>
     </main>
