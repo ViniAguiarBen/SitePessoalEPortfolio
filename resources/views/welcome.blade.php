@@ -25,14 +25,14 @@
       </section>
 
       <section id="sobre" class="mt-12 rounded grid md:grid-cols-4 items-center">
-        <div class="rounded-xl border border-white h-full p-8 text-center">
+          <div class="rounded-xl border border-white h-full p-8 text-center">
             <div class="w-32 h-32 mx-auto rounded-full overflow-hidden">
                 <img src="{{asset('imgs/vini.webp')}}" alt="Foto de Vinicius" class="object-cover w-full h-full" />
             </div>
             <h3 class="text-2xl font-semibold mt-2 mb-2">Vinicius de Aguiar Benvinda</h3>
             <p>Amo música, programação e um bom café.</p>
         </div>
-        <div class="rounded-xl border-t border-r border-b border-white col-span-2 h-full mr-2 p-8 text-start">
+          <div class="rounded-xl border-t border-r border-b border-white col-span-2 h-full mr-2 p-8 text-start flex flex-col">
             <h3 class="text-2xl font-semibold mb-4">Sobre Mim</h3>
             <p class="mb-3">
                 Sou desenvolvedor Full Stack com foco em resolver problemas com código limpo, soluções escaláveis e entregas eficientes. Tenho mais de 6 anos de experiência com Laravel, Flutter, n8n e APIs como OpenAI e Asaas.
@@ -44,7 +44,7 @@
                 Curto transformar ideias em soluções reais, com agilidade, responsabilidade e paixão por tecnologia.
             </p>
         </div>
-        <div class="rounded-xl border border-white ml-2 h-full p-8 text-start">
+          <div class="rounded-xl border border-white ml-2 h-full p-8 text-start flex flex-col justify-between">
             <h3 class="text-2xl font-semibold mb-4">Currículo</h3>
             <p class="text-lg">Experiência</p>
             <hr class="my-1">
