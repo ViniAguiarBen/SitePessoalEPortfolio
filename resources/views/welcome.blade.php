@@ -16,7 +16,7 @@
 </head>
 <body class="bg-white text-black dark:bg-black dark:text-white">
 <header class="flex justify-between items-center p-6 dark:border-gray-800">
-    <h1 class="text-xl font-bold">viniaguiar.com.br</h1>
+    <img src="{{ asset('imgs/logo_vini.png') }}" class="motion-logo max-w-40 ml-6" />
 </header>
 <main class="max-w-6xl mx-auto px-4 py-10">
     <section class="text-center">
