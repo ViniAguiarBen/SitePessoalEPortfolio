@@ -70,7 +70,7 @@ export function initCursorTrail() {
 }
 export function initStarsBackground() {
     const container = document.getElementById('stars-container');
-    const NUM_STARS = 100;
+    const NUM_STARS = 50;
     const stars = [];
 
     for (let i = 0; i < NUM_STARS; i++) {
