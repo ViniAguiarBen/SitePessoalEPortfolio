@@ -92,9 +92,9 @@
             <hr class="my-1">
             <p class="text-lg">Formação</p>
 
-            <a href="#curriculo"
+            <a href="{{asset('files/Currículo_Vinicius_de_Aguiar_Benvinda.pdf')}}" target="_blank"
                class="inline-block mt-6 px-6 py-2 w-full text-center border border-black dark:border-white rounded-lg hover:scale-105 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
-                Baixar Currículo
+                Ver Currículo
             </a>
 
             <div class="grid grid-cols-4 gap-2 mt-4">
