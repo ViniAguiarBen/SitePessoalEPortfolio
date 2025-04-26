@@ -1,5 +1,5 @@
 import './bootstrap';
-import { initAnimations } from './animation.js';
+import { initAnimations, initCursorTrail } from './animation.js';
 import { splitText } from './splitText.js';
 import { initThemeToggle } from './themeToggle.js';
 
@@ -8,4 +8,5 @@ window.addEventListener("DOMContentLoaded", () => {
     splitText("nome", 0);
     splitText("cargo", 1);
     initThemeToggle();
+    initCursorTrail();
 });

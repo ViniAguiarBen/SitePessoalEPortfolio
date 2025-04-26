@@ -143,6 +143,8 @@
         </div>
     </section>
 </main>
-
+<div id="cursor-trails" class="pointer-events-none fixed top-0 left-0 w-full h-full z-50">
+    <!-- Trails serão criados via JS -->
+</div>
 </body>
 </html>
