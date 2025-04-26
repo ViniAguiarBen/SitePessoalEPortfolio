@@ -28,6 +28,9 @@
         body {
             font-family: 'Inter', sans-serif;
         }
+        #stars-container {
+            z-index: -10; /* Bem lá atrás */
+        }
     </style>
 </head>
 <body class="bg-white text-black dark:bg-black dark:text-white font-sans transition-colors duration-700" id="main-body">
@@ -53,7 +56,7 @@
     </section>
 
     <section id="sobre" class="mt-12 rounded grid md:grid-cols-4 items-center">
-        <div class="motion-card rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center">
+        <div class="motion-card rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center backdrop-blur-sm">
             <div class="photo w-32 h-32 mx-auto rounded-full overflow-hidden">
                 <img src="{{asset('imgs/vini.webp')}}" alt="Foto de Vinicius de Aguiar Benvinda"
                      class="object-cover w-full h-full" loading="lazy"/>
@@ -63,7 +66,7 @@
         </div>
 
         <div
-            class="motion-card rounded-xl border-t border-r border-b border-gray-700 dark:border-gray-300 col-span-2 h-full mr-2 p-8 text-start flex flex-col">
+            class="motion-card rounded-xl border-t border-r border-b border-gray-700 dark:border-gray-300 col-span-2 h-full mr-2 p-8 text-start flex flex-col backdrop-blur-sm">
             <h3 class="text-2xl font-semibold mb-4">Sobre Mim</h3>
             <p class="mb-3">
                 Sou desenvolvedor Full Stack com foco em resolver problemas com código limpo, soluções escaláveis e
@@ -80,7 +83,7 @@
         </div>
 
         <div
-            class="motion-card rounded-xl border border-gray-700 dark:border-gray-300 ml-2 h-full p-8 text-start flex flex-col justify-between">
+            class="motion-card rounded-xl border border-gray-700 dark:border-gray-300 ml-2 h-full p-8 text-start flex flex-col justify-between backdrop-blur-sm">
             <h3 class="text-2xl font-semibold mb-4">Currículo</h3>
             <p class="text-lg">Experiência</p>
             <hr class="my-1">
@@ -146,7 +149,7 @@
 <div id="cursor-trails" class="pointer-events-none fixed top-0 left-0 w-full h-full z-50">
     <!-- Trails serão criados via JS -->
 </div>
-<div id="stars-container" class="fixed top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none"></div>
+<div id="stars-container" class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none"></div>
 
 </body>
 </html>
