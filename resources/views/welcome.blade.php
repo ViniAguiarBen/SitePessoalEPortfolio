@@ -14,6 +14,7 @@
     <title>Vini Aguiar - Desenvolvedor Full Stack</title>
 
     <link rel="shortcut icon" type="image/svg+xml" href="{{asset('imgs/logo.svg')}}">
+    <link rel="icon" type="image/svg+xml" href="{{asset('imgs/logo.svg')}}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
