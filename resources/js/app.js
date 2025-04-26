@@ -56,4 +56,23 @@ window.addEventListener("DOMContentLoaded", () => {
     initAnimations();
     splitText("nome", 0);
     splitText("cargo", 1);
+    const toggleButton = document.getElementById('toggle-theme');
+    const body = document.getElementById('main-body');
+
+    toggleButton.addEventListener('click', () => {
+        body.classList.toggle('dark');
+
+        // Armazenar a preferência do usuário no navegador
+        if (body.classList.contains('dark')) {
+            localStorage.setItem('theme', 'dark');
+        } else {
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+// Se o usuário já tiver uma preferência salva
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark');
+    }
+
 });

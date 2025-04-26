@@ -17,7 +17,11 @@
 <body class="bg-white text-black dark:bg-black dark:text-white font-sans transition-colors duration-700" id="main-body">
 
 <header class="flex justify-between items-center p-6">
-    <img src="{{ asset('imgs/logo_vini.svg') }}" alt="Logo Vini Aguiar" class="motion-logo max-w-40 ml-6 dark:invert" />
+    <img src="{{ asset('imgs/logo_vini.svg') }}" alt="Logo Vini Aguiar" class="motion-logo max-w-40 ml-6 duration-700 dark:invert" />
+    <button id="toggle-theme" class="ml-4 px-4 py-2 border rounded-lg border-black dark:border-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+        Alternar Tema
+    </button>
+
 </header>
 
 
