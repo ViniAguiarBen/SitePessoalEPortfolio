@@ -146,5 +146,7 @@
 <div id="cursor-trails" class="pointer-events-none fixed top-0 left-0 w-full h-full z-50">
     <!-- Trails serão criados via JS -->
 </div>
+<div id="stars-container" class="fixed top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none"></div>
+
 </body>
 </html>

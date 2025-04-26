@@ -68,3 +68,35 @@ export function initCursorTrail() {
 
     animateTrails();
 }
+export function initStarsBackground() {
+    const container = document.getElementById('stars-container');
+    const NUM_STARS = 100;
+    const stars = [];
+
+    for (let i = 0; i < NUM_STARS; i++) {
+        const star = document.createElement('div');
+        const size = Math.random() * 2 + 1; // tamanho entre 1px e 3px
+
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.left = `${Math.random() * 100}%`;
+
+        star.className = 'absolute bg-black dark:bg-white rounded-full opacity-70';
+        container.appendChild(star);
+
+        stars.push({ el: star, x: parseFloat(star.style.left), y: parseFloat(star.style.top) });
+    }
+
+    window.addEventListener('mousemove', (e) => {
+        const percentX = e.clientX / window.innerWidth - 0.5; // -0.5 até 0.5
+        const percentY = e.clientY / window.innerHeight - 0.5;
+
+        stars.forEach((star, index) => {
+            const moveX = percentX * (index / NUM_STARS) * 30; // movimento sutil
+            const moveY = percentY * (index / NUM_STARS) * 30;
+
+            star.el.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+    });
+}

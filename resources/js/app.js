@@ -1,9 +1,10 @@
 import './bootstrap';
-import { initAnimations, initCursorTrail } from './animation.js';
+import { initAnimations, initCursorTrail, initStarsBackground} from './animation.js';
 import { splitText } from './splitText.js';
 import { initThemeToggle } from './themeToggle.js';
 
 window.addEventListener("DOMContentLoaded", () => {
+    initStarsBackground();
     initAnimations();
     splitText("nome", 0);
     splitText("cargo", 1);
