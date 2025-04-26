@@ -1,18 +1,29 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+    <meta name="description" content="Portfólio de Vini Aguiar - Desenvolvedor Full Stack com experiência em Laravel, APIs e infraestrutura em nuvem.">
+    <meta property="og:title" content="Vini Aguiar - Desenvolvedor Full Stack">
+    <meta property="og:description" content="Portfólio pessoal e profissional de Vini Aguiar.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
     <title>Vini Aguiar - Desenvolvedor Full Stack</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" fetchpriority="high">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
     <script>
         if (localStorage.getItem('theme') === 'dark') {
             document.documentElement.classList.add('dark');
         }
     </script>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -23,8 +34,9 @@
 
 <header class="flex justify-between items-center p-6">
     <img src="{{ asset('imgs/logo_vini.svg') }}" alt="Logo Vini Aguiar"
-         class="motion-logo max-w-40 ml-6 duration-700 dark:invert"/>
+         class="motion-logo max-w-40 ml-6 duration-700 dark:invert" loading="lazy"/>
     <button id="toggle-theme"
+            aria-label="Alternar entre tema claro e escuro"
             class="ml-4 p-2 rounded-full border border-gray-700 dark:border-gray-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-500 cursor-pointer">
     <span id="theme-icon" class="transition-transform duration-700 ease-in-out">
     <!-- SVG inicial (lua ou sol será preenchido via JS) -->
@@ -44,7 +56,7 @@
         <div class="motion-card rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center">
             <div class="photo w-32 h-32 mx-auto rounded-full overflow-hidden">
                 <img src="{{asset('imgs/vini.webp')}}" alt="Foto de Vinicius de Aguiar Benvinda"
-                     class="object-cover w-full h-full"/>
+                     class="object-cover w-full h-full" loading="lazy"/>
             </div>
             <h3 class="text-2xl font-semibold mt-2 mb-2">Vinicius de Aguiar Benvinda</h3>
             <p>Amo música, programação e um bom café.</p>
@@ -82,8 +94,9 @@
             </a>
 
             <div class="grid grid-cols-4 gap-2 mt-4">
-                <div
-                    class="social-icon border border-gray-700 dark:border-gray-300 text-center p-2 rounded cursor-pointer">
+                <div role="button"
+                     aria-label="Acessar GitHub"
+                     class="social-icon border border-gray-700 dark:border-gray-300 text-center p-2 rounded cursor-pointer">
                     <svg class="w-6 h-6 text-gray-700 dark:text-white mx-auto" aria-hidden="true"
                          xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
                          viewBox="0 0 24 24">
@@ -93,6 +106,7 @@
                     </svg>
                 </div>
                 <div
+                    aria-label="Acessar LinkedIn"
                     class="social-icon border border-gray-700 dark:border-gray-300 text-center p-2 rounded cursor-pointer">
                     <svg class="w-6 h-6 text-gray-700 dark:text-white mx-auto" aria-hidden="true"
                          xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
@@ -104,6 +118,7 @@
                     </svg>
                 </div>
                 <div
+                    aria-label="Acessar Instagram"
                     class="social-icon border border-gray-700 dark:border-gray-300 text-center p-2 rounded cursor-pointer">
                     <svg class="w-6 h-6 text-gray-700 dark:text-white mx-auto" aria-hidden="true"
                          xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
@@ -113,6 +128,7 @@
                     </svg>
                 </div>
                 <div
+                    aria-label="Acessar WhatsApp"
                     class="social-icon border border-gray-700 dark:border-gray-300 text-center p-2 rounded cursor-pointer">
                     <svg class="w-6 h-6 text-gray-700 dark:text-white mx-auto" aria-hidden="true"
                          xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
