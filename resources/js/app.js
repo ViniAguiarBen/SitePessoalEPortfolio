@@ -1,7 +1,6 @@
 import './bootstrap';
 import { animate, inView, hover, stagger } from "motion";
 
-
 window.addEventListener("DOMContentLoaded", () => {
     animate(".motion-logo", { opacity: [0, 1], y: [-30, 0] }, {
         duration: 0.6,
