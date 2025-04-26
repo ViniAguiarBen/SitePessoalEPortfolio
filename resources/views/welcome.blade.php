@@ -37,7 +37,8 @@
 
 <header class="flex justify-between items-center p-6">
     <img src="{{ asset('imgs/logo_vini.svg') }}" alt="Logo Vini Aguiar"
-         class="motion-logo max-w-40 ml-6 duration-700 dark:invert" loading="lazy"/>
+         class="motion-logo max-w-40 ml-6 duration-700 dark:invert" style="transform: translateY(-200px); opacity: 0;"
+         loading="lazy"/>
     <button id="toggle-theme"
             aria-label="Alternar entre tema claro e escuro"
             class="ml-4 p-2 rounded-full border border-gray-700 dark:border-gray-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-500 cursor-pointer">

@@ -1,10 +1,14 @@
 import { animate, inView, hover } from "motion";
 
 export function initAnimations() {
-    animate(".motion-logo", { opacity: [0, 1], y: [-30, 0] }, {
-        duration: 0.6,
+    animate(".motion-logo", {
+        opacity: [0, 1],
+        transform: ["translateY(-200px)", "translateY(0px)"]
+    }, {
+        duration: 1.05,
         easing: "ease-out",
     });
+
 
     animate("h2[data-motion='transition:fade']", { opacity: [0, 1], y: [-50, 0] }, { duration: 1 });
 
