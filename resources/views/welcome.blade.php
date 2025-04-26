@@ -13,6 +13,8 @@
 
     <title>Vini Aguiar - Desenvolvedor Full Stack</title>
 
+    <link rel="shortcut icon" type="image/svg+xml" href="{{asset('imgs/logo.svg')}}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
@@ -38,7 +40,7 @@
 <body class="bg-white text-black dark:bg-black dark:text-white font-sans transition-colors duration-700" id="main-body">
 
 <header class="flex justify-between items-center p-6">
-    <img src="{{ asset('imgs/logo_vini.svg') }}" alt="Logo Vini Aguiar"
+    <img src="{{ asset('imgs/logo_texto.svg') }}" alt="Logo Vini Aguiar"
          class="motion-logo max-w-40 ml-6 duration-700 dark:invert" style="transform: translateY(-200px); opacity: 0;"
          loading="lazy"/>
     <button id="toggle-theme"
