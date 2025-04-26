@@ -31,12 +31,14 @@ export function initAnimations() {
 export function initCursorTrail() {
     const trailsContainer = document.getElementById('cursor-trails');
 
-    const NUM_TRAILS = 12; // quantidade de bolinhas
+    const NUM_TRAILS = 12;
     const trails = [];
+
+    let mouseMoved = false; // NOVO: controla se o mouse já foi mexido
 
     for (let i = 0; i < NUM_TRAILS; i++) {
         const el = document.createElement('div');
-        el.className = 'trail bg-black dark:bg-white rounded-full opacity-50 w-4 h-4 absolute top-0 left-0 transform -translate-x-1/2 -translate-y-1/2';
+        el.className = 'trail bg-black dark:bg-white rounded-full opacity-0 w-4 h-4 absolute top-0 left-0 transform -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300'; // opacity inicial 0
         trailsContainer.appendChild(el);
         trails.push({
             el,
@@ -51,6 +53,14 @@ export function initCursorTrail() {
     window.addEventListener('mousemove', (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
+
+        if (!mouseMoved) {
+            // Primeira vez que o mouse mexeu, mostrar as bolinhas
+            trails.forEach(trail => {
+                trail.el.style.opacity = '0.5';
+            });
+            mouseMoved = true;
+        }
     });
 
     function animateTrails() {
