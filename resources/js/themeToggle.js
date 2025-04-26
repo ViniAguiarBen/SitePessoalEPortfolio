@@ -13,11 +13,11 @@ const icons = {
 
 export function initThemeToggle() {
     const toggleButton = document.getElementById('toggle-theme');
-    const body = document.getElementById('main-body');
     const themeIcon = document.getElementById('theme-icon');
+    const root = document.documentElement; // o <html>
 
     function updateThemeIcon() {
-        if (body.classList.contains('dark')) {
+        if (root.classList.contains('dark')) {
             themeIcon.innerHTML = icons.dark;
         } else {
             themeIcon.innerHTML = icons.light;
@@ -25,9 +25,9 @@ export function initThemeToggle() {
     }
 
     toggleButton.addEventListener('click', () => {
-        body.classList.toggle('dark');
+        root.classList.toggle('dark');
 
-        if (body.classList.contains('dark')) {
+        if (root.classList.contains('dark')) {
             localStorage.setItem('theme', 'dark');
         } else {
             localStorage.setItem('theme', 'light');
@@ -36,9 +36,5 @@ export function initThemeToggle() {
         updateThemeIcon();
     });
 
-    // Aplicar o tema salvo
-    if (localStorage.getItem('theme') === 'dark') {
-        body.classList.add('dark');
-    }
     updateThemeIcon();
 }
