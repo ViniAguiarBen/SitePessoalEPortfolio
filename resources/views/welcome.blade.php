@@ -47,10 +47,15 @@
     <button id="toggle-theme"
             aria-label="Alternar entre tema claro e escuro"
             class="ml-4 p-2 rounded-full border border-gray-700 dark:border-gray-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-500 cursor-pointer">
+
     <span id="theme-icon" class="transition-transform duration-700 ease-in-out">
     <!-- SVG inicial (lua ou sol será preenchido via JS) -->
     </span>
     </button>
+    <div class="ml-4 flex space-x-2">
+        <button id="lang-pt" aria-label="Mudar para Português" class="text-2xl hover:scale-110 transition-all">🇧🇷</button>
+        <button id="lang-en" aria-label="Mudar para Inglês" class="text-2xl hover:scale-110 transition-all">🇺🇸</button>
+    </div>
 
 </header>
 
@@ -165,6 +170,5 @@
     <!-- Trails serão criados via JS -->
 </div>
 <div id="stars-container" class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none"></div>
-
 </body>
 </html>
