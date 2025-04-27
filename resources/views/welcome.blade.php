@@ -105,7 +105,7 @@
 
             <div class="grid grid-cols-4 gap-2 mt-4">
                 <a
-                    href="#github" target="_blank"
+                    href="https://github.com/ViniciusAguiarBenvinda" target="_blank"
                     role="button"
                     aria-label="Acessar GitHub"
                     class="social-icon border border-gray-700 dark:border-gray-300 text-center p-2 rounded cursor-pointer">
@@ -118,7 +118,7 @@
                     </svg>
                 </a>
                 <a
-                    href="#linkedin" target="_blank"
+                    href="https://www.linkedin.com/in/vinicius-aguiar000/" target="_blank"
                     role="button"
                     aria-label="Acessar LinkedIn"
                     class="social-icon border border-gray-700 dark:border-gray-300 text-center p-2 rounded cursor-pointer">
@@ -132,7 +132,7 @@
                     </svg>
                 </a>
                 <a
-                    href="#instagram" target="_blank"
+                    href="https://www.instagram.com/_.viniaguiar/" target="_blank"
                     role="button"
                     aria-label="Acessar Instagram"
                     class="social-icon border border-gray-700 dark:border-gray-300 text-center p-2 rounded cursor-pointer">
@@ -144,7 +144,7 @@
                     </svg>
                 </a>
                 <a
-                    href="#whatsapp" target="_blank"
+                    href="https://api.whatsapp.com/send?phone=5561991464831&text=Ol%C3%A1%2C%20vi%20seu%20site%20dev%20e%20achei%20muito%20interessante!" target="_blank"
                     role="button"
                     aria-label="Acessar WhatsApp"
                     class="social-icon border border-gray-700 dark:border-gray-300 text-center p-2 rounded cursor-pointer">
