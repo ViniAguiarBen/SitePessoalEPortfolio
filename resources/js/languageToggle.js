@@ -16,7 +16,7 @@ const translations = {
     },
     en: {
         nome: "Vini Aguiar",
-        nomeCompleto: "Vinicius de Aguiar Benvinda", // Pode deixar igual, ou "Vinicius de Aguiar Benvinda" mesmo
+        nomeCompleto: "Vinicius de Aguiar Benvinda",
         bioCurta: "I love music, coding and a good coffee.",
         cargo: "Full Stack Developer",
         sobreTitulo: "About Me",
@@ -35,32 +35,53 @@ function updateLanguage(lang) {
     document.getElementById('nome').textContent = translations[lang].nome;
     document.getElementById('cargo').textContent = translations[lang].cargo;
 
-    // Atualizar Nome Completo e Bio Curta
     document.querySelector('#sobre .photo + h3').textContent = translations[lang].nomeCompleto;
     document.querySelector('#sobre .photo + h3 + p').textContent = translations[lang].bioCurta;
 
-    // Atualizar Sobre Mim
     document.querySelector('#sobre .col-span-2 h3').textContent = translations[lang].sobreTitulo;
     const sobreParagraphs = document.querySelectorAll('#sobre .col-span-2 p');
     sobreParagraphs[0].textContent = translations[lang].sobreTexto1;
     sobreParagraphs[1].textContent = translations[lang].sobreTexto2;
     sobreParagraphs[2].textContent = translations[lang].sobreTexto3;
 
-    // Atualizar Currículo
     document.querySelector('#sobre .ml-2 h3').textContent = translations[lang].curriculoTitulo;
     const curriculoItems = document.querySelectorAll('#sobre .ml-2 p.text-lg');
     curriculoItems[0].textContent = translations[lang].experiencia;
     curriculoItems[1].textContent = translations[lang].habilidades;
     curriculoItems[2].textContent = translations[lang].formacao;
     document.querySelector('#sobre .ml-2 a').textContent = translations[lang].verCurriculo;
+
+    highlightSelectedLanguage(lang);
+
+    // Salvar o idioma no localStorage
+    localStorage.setItem('selectedLanguage', lang);
+}
+
+function highlightSelectedLanguage(lang) {
+    const langButtons = {
+        pt: document.getElementById('lang-pt'),
+        en: document.getElementById('lang-en')
+    };
+
+    // Resetar estilos
+    Object.values(langButtons).forEach(btn => {
+        btn.classList.remove('bg-gray-200', 'dark:bg-gray-700');
+    });
+
+    // Aplicar estilo ativo
+    if (langButtons[lang]) {
+        langButtons[lang].classList.add('bg-gray-200', 'dark:bg-gray-700');
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     const langPtBtn = document.getElementById('lang-pt');
     const langEnBtn = document.getElementById('lang-en');
 
-    if (langPtBtn && langEnBtn) {
-        langPtBtn.addEventListener('click', () => updateLanguage('pt'));
-        langEnBtn.addEventListener('click', () => updateLanguage('en'));
-    }
+    langPtBtn.addEventListener('click', () => updateLanguage('pt'));
+    langEnBtn.addEventListener('click', () => updateLanguage('en'));
+
+    // Quando a página carregar, verificar se já tem idioma salvo
+    const savedLang = localStorage.getItem('selectedLanguage') || 'pt'; // padrão: português
+    updateLanguage(savedLang);
 });

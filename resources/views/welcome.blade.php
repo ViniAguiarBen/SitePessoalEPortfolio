@@ -42,22 +42,33 @@
 
 <header class="flex justify-between items-center p-6">
     <img src="{{ asset('imgs/logo_texto.svg') }}" alt="Logo Vini Aguiar"
-         class="motion-logo max-w-40 ml-6 duration-700 dark:invert" style="transform: translateY(-200px); opacity: 0;"
-         loading="lazy"/>
-    <button id="toggle-theme"
-            aria-label="Alternar entre tema claro e escuro"
-            class="ml-4 p-2 rounded-full border border-gray-700 dark:border-gray-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-500 cursor-pointer">
+         class="motion-logo max-w-40 ml-6 duration-700 dark:invert"
+         style="transform: translateY(-200px); opacity: 0;" loading="lazy"/>
 
-    <span id="theme-icon" class="transition-transform duration-700 ease-in-out">
-    <!-- SVG inicial (lua ou sol será preenchido via JS) -->
-    </span>
-    </button>
-    <div class="ml-4 flex space-x-2">
-        <button id="lang-pt" aria-label="Mudar para Português" class="text-2xl hover:scale-110 transition-all">🇧🇷</button>
-        <button id="lang-en" aria-label="Mudar para Inglês" class="text-2xl hover:scale-110 transition-all">🇺🇸</button>
+    <!-- Agrupando botão de tema + idiomas -->
+    <div class="flex items-center gap-4">
+        <!-- Botões de idioma -->
+        <div class="flex items-center gap-2">
+            <button id="lang-pt" aria-label="Mudar para Português"
+                    class="px-3 py-1 text-sm rounded-full border border-gray-600 dark:border-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">
+                BR
+            </button>
+            <button id="lang-en" aria-label="Mudar para Inglês"
+                    class="px-3 py-1 text-sm rounded-full border border-gray-600 dark:border-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">
+                US
+            </button>
+        </div>
+        <!-- Botão de alternar tema -->
+        <button id="toggle-theme"
+                aria-label="Alternar entre tema claro e escuro"
+                class="p-2 rounded-full border border-gray-700 dark:border-gray-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-500 cursor-pointer">
+            <span id="theme-icon" class="transition-transform duration-700 ease-in-out">
+                <!-- SVG será preenchido via JS -->
+            </span>
+        </button>
     </div>
-
 </header>
+
 
 
 <main class="max-w-6xl mx-auto px-4 py-10">
