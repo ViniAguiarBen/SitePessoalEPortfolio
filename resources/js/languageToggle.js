@@ -63,14 +63,24 @@ function highlightSelectedLanguage(lang) {
         en: document.getElementById('lang-en')
     };
 
-    // Resetar estilos
+    // Resetar estilos de todos os botões
     Object.values(langButtons).forEach(btn => {
-        btn.classList.remove('bg-gray-200', 'dark:bg-gray-700');
+        btn.classList.remove(
+            'bg-black', 'dark:bg-white',
+            'text-white', 'dark:text-black'
+        );
+        btn.classList.add(
+            'bg-transparent', 'text-current'
+        ); // opcional: resetar visual para neutro
     });
 
-    // Aplicar estilo ativo
+    // Aplicar estilo ativo no botão selecionado
     if (langButtons[lang]) {
-        langButtons[lang].classList.add('bg-gray-200', 'dark:bg-gray-700');
+        langButtons[lang].classList.remove('bg-transparent', 'text-current');
+        langButtons[lang].classList.add(
+            'bg-black', 'dark:bg-white',
+            'text-white', 'dark:text-black'
+        );
     }
 }
 

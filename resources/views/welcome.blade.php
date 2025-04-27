@@ -50,13 +50,14 @@
         <!-- Botões de idioma -->
         <div class="flex items-center gap-2">
             <button id="lang-pt" aria-label="Mudar para Português"
-                    class="px-3 py-1 text-sm rounded-full border border-gray-600 dark:border-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">
+                    class="px-3 py-1 text-sm rounded-full border text-current hover:text-white dark:hover:text-black border-gray-700 dark:border-gray-700 hover:bg-black dark:hover:bg-white transition-all duration-500 cursor-pointer">
                 BR
             </button>
             <button id="lang-en" aria-label="Mudar para Inglês"
-                    class="px-3 py-1 text-sm rounded-full border border-gray-600 dark:border-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">
-                US
+                    class="px-3 py-1 text-sm rounded-full border text-current hover:text-white dark:hover:text-black border-gray-700 dark:border-gray-700 hover:bg-black dark:hover:bg-white transition-all duration-500 cursor-pointer">
+                EN
             </button>
+
         </div>
         <!-- Botão de alternar tema -->
         <button id="toggle-theme"
@@ -68,7 +69,6 @@
         </button>
     </div>
 </header>
-
 
 
 <main class="max-w-6xl mx-auto px-4 py-10">
@@ -114,10 +114,11 @@
             <hr class="my-1">
             <p class="text-lg">Formação</p>
 
-            <a href="{{asset('files/Currículo_Vinicius_de_Aguiar_Benvinda.pdf')}}" target="_blank"
-               class="inline-block mt-6 px-6 py-2 w-full text-center border border-black dark:border-white rounded-lg hover:scale-105 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
-                Ver Currículo
-            </a>
+            <button
+                class="flex mt-6 w-full text-center border border-black dark:border-white rounded-lg hover:scale-105 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
+                <a href="{{asset('files/Currículo_Vinicius_de_Aguiar_Benvinda.pdf')}}" target="_blank"
+                   class="w-full h-full px-6 py-2  rounded-lg">Ver Currículo</a>
+            </button>
 
             <div class="grid grid-cols-4 gap-2 mt-4">
                 <a
@@ -160,7 +161,8 @@
                     </svg>
                 </a>
                 <a
-                    href="https://api.whatsapp.com/send?phone=5561991464831&text=Ol%C3%A1%2C%20vi%20seu%20site%20dev%20e%20achei%20muito%20interessante!" target="_blank"
+                    href="https://api.whatsapp.com/send?phone=5561991464831&text=Ol%C3%A1%2C%20vi%20seu%20site%20dev%20e%20achei%20muito%20interessante!"
+                    target="_blank"
                     role="button"
                     aria-label="Acessar WhatsApp"
                     class="social-icon border border-gray-700 dark:border-gray-300 text-center p-2 rounded cursor-pointer">
