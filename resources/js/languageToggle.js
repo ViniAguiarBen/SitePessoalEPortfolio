@@ -35,53 +35,41 @@ function updateLanguage(lang) {
     document.getElementById('nome').textContent = translations[lang].nome;
     document.getElementById('cargo').textContent = translations[lang].cargo;
 
-    document.querySelector('#sobre .photo + h3').textContent = translations[lang].nomeCompleto;
-    document.querySelector('#sobre .photo + h3 + p').textContent = translations[lang].bioCurta;
+    // Atualizar Bio
+    document.querySelector('#card-bio h3').textContent = translations[lang].nomeCompleto;
+    document.querySelector('#card-bio p').textContent = translations[lang].bioCurta;
 
-    document.querySelector('#sobre .col-span-2 h3').textContent = translations[lang].sobreTitulo;
-    const sobreParagraphs = document.querySelectorAll('#sobre .col-span-2 p');
+    // Atualizar Sobre Mim
+    document.querySelector('#card-sobre h3').textContent = translations[lang].sobreTitulo;
+    const sobreParagraphs = document.querySelectorAll('#card-sobre p');
     sobreParagraphs[0].textContent = translations[lang].sobreTexto1;
     sobreParagraphs[1].textContent = translations[lang].sobreTexto2;
     sobreParagraphs[2].textContent = translations[lang].sobreTexto3;
 
-    document.querySelector('#sobre .ml-2 h3').textContent = translations[lang].curriculoTitulo;
-    const curriculoItems = document.querySelectorAll('#sobre .ml-2 p.text-lg');
+    // Atualizar Currículo
+    document.querySelector('#card-curriculo h3').textContent = translations[lang].curriculoTitulo;
+    const curriculoItems = document.querySelectorAll('#card-curriculo p.text-lg');
     curriculoItems[0].textContent = translations[lang].experiencia;
     curriculoItems[1].textContent = translations[lang].habilidades;
     curriculoItems[2].textContent = translations[lang].formacao;
-    document.querySelector('#sobre .ml-2 a').textContent = translations[lang].verCurriculo;
+    document.querySelector('#card-curriculo a').textContent = translations[lang].verCurriculo;
 
     highlightSelectedLanguage(lang);
-
-    // Salvar o idioma no localStorage
     localStorage.setItem('selectedLanguage', lang);
 }
 
 function highlightSelectedLanguage(lang) {
-    const langButtons = {
-        pt: document.getElementById('lang-pt'),
-        en: document.getElementById('lang-en')
-    };
-
-    // Resetar estilos de todos os botões
-    Object.values(langButtons).forEach(btn => {
-        btn.classList.remove(
-            'bg-black', 'dark:bg-white',
-            'text-white', 'dark:text-black'
-        );
-        btn.classList.add(
-            'bg-transparent', 'text-current'
-        ); // opcional: resetar visual para neutro
+    ['pt', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (btn) {
+            btn.classList.toggle('bg-black', code === lang);
+            btn.classList.toggle('dark:bg-white', code === lang);
+            btn.classList.toggle('text-white', code === lang);
+            btn.classList.toggle('dark:text-black', code === lang);
+            btn.classList.toggle('bg-transparent', code !== lang);
+            btn.classList.toggle('text-current', code !== lang);
+        }
     });
-
-    // Aplicar estilo ativo no botão selecionado
-    if (langButtons[lang]) {
-        langButtons[lang].classList.remove('bg-transparent', 'text-current');
-        langButtons[lang].classList.add(
-            'bg-black', 'dark:bg-white',
-            'text-white', 'dark:text-black'
-        );
-    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {

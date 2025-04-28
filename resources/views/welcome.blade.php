@@ -18,7 +18,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
 
     <script>
         if (localStorage.getItem('theme') === 'dark') {
@@ -71,15 +72,17 @@
 </header>
 
 
-<main class="max-w-6xl mx-auto px-4 py-10">
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
     <section class="text-center">
-        <h2 class="text-8xl font-semibold" id="nome" data-motion="transition:fade">Vini Aguiar</h2>
-        <p class="text-3xl mt-6 font-light" id="cargo">Desenvolvedor Full Stack</p>
+        <h2 class="text-4xl md:text-8xl font-semibold" id="nome" data-motion="transition:fade">Vini Aguiar</h2>
+        <p class="text-lg md:text-3xl mt-6 font-light" id="cargo">Desenvolvedor Full Stack</p>
     </section>
 
-    <section id="sobre" class="mt-12 rounded grid md:grid-cols-4 items-center">
+    <section id="sobre" class="mt-12 grid grid-cols-1 md:grid-cols-4 gap-6 lg:gap-0 items-center text-center md:text-start">
+
         <div
-            class="motion-card rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center backdrop-blur-sm">
+            id="card-bio"
+            class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center backdrop-blur-sm">
             <div class="photo w-32 h-32 mx-auto rounded-full overflow-hidden">
                 <img src="{{asset('imgs/vini.webp')}}" alt="Foto de Vinicius de Aguiar Benvinda"
                      class="object-cover w-full h-full" loading="lazy"/>
@@ -89,7 +92,8 @@
         </div>
 
         <div
-            class="motion-card rounded-xl border-t border-r border-b border-gray-700 dark:border-gray-300 col-span-2 h-full mr-2 p-8 text-start flex flex-col backdrop-blur-sm">
+            id="card-sobre"
+            class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 lg:border-l-0 dark:border-gray-300 col-span-2 h-full lg:mr-2 p-8 text-start flex flex-col backdrop-blur-sm">
             <h3 class="text-2xl font-semibold mb-4">Sobre Mim</h3>
             <p class="mb-3">
                 Sou desenvolvedor Full Stack com foco em resolver problemas com código limpo, soluções escaláveis e
@@ -106,7 +110,8 @@
         </div>
 
         <div
-            class="motion-card rounded-xl border border-gray-700 dark:border-gray-300 ml-2 h-full p-8 text-start flex flex-col justify-between backdrop-blur-sm">
+            id="card-curriculo"
+            class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 lg:ml-2 h-full p-8 text-start flex flex-col justify-between backdrop-blur-sm">
             <h3 class="text-2xl font-semibold mb-4">Currículo</h3>
             <p class="text-lg">Experiência</p>
             <hr class="my-1">
@@ -115,9 +120,9 @@
             <p class="text-lg">Formação</p>
 
             <button
-                class="flex mt-6 w-full text-center border border-black dark:border-white rounded-lg hover:scale-105 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
+                class="flex mt-6 w-full text-center text-sm md:text-base border border-black dark:border-white rounded-lg hover:scale-105 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
                 <a href="{{asset('files/Currículo_Vinicius_de_Aguiar_Benvinda.pdf')}}" target="_blank"
-                   class="w-full h-full px-6 py-2  rounded-lg">Ver Currículo</a>
+                   class="w-full h-full px-6 py-2 rounded-lg">Ver Currículo</a>
             </button>
 
             <div class="grid grid-cols-4 gap-2 mt-4">
@@ -179,7 +184,7 @@
         </div>
     </section>
 </main>
-<div id="cursor-trails" class="pointer-events-none fixed top-0 left-0 w-full h-full z-50">
+<div id="cursor-trails" class="hidden lg:block pointer-events-none fixed top-0 left-0 w-full h-full z-50">
     <!-- Trails serão criados via JS -->
 </div>
 <div id="stars-container" class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none"></div>
