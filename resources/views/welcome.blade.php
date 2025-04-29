@@ -40,7 +40,7 @@
 </head>
 <body class="bg-white text-black dark:bg-black dark:text-white font-sans transition-colors duration-700" id="main-body">
 
-<header class="flex justify-between items-center p-6">
+<header class="flex flex-col sm:flex-row justify-between items-center p-6 gap-4 sm:gap-0">
     <img src="{{ asset('imgs/logo_texto.svg') }}" alt="Logo Vini Aguiar"
          class="motion-logo max-w-40 ml-6 duration-700 dark:invert"
          style="transform: translateY(-200px); opacity: 0;" loading="lazy"/>
@@ -70,11 +70,10 @@
     </div>
 </header>
 
-
-<main class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+<main class="max-w-6xl mx-auto px-6 py-4 lg:py-10">
     <section class="text-center">
-        <h2 class="text-4xl md:text-8xl font-semibold" id="nome" data-motion="transition:fade">Vini Aguiar</h2>
-        <p class="text-lg md:text-3xl mt-6 font-light" id="cargo">Desenvolvedor Full Stack</p>
+        <h2 class="text-4xl sm:text-6xl md:text-8xl font-semibold" id="nome" data-motion="transition:fade">Vini Aguiar</h2>
+        <p class="text-lg md:text-3xl mt-4 lg:mt-6 font-light" id="cargo">Desenvolvedor Full Stack</p>
     </section>
 
     <section id="sobre"
@@ -82,7 +81,7 @@
 
         <div
             id="card-bio"
-            class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center backdrop-blur-sm">
+            class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center lg:backdrop-blur-sm">
             <div class="photo w-32 h-32 mx-auto rounded-full overflow-hidden">
                 <img src="{{asset('imgs/vini.webp')}}" alt="Foto de Vinicius de Aguiar Benvinda"
                      class="object-cover w-full h-full" loading="lazy"/>
@@ -93,7 +92,7 @@
 
         <div
             id="card-sobre"
-            class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 lg:border-l-0 dark:border-gray-300 col-span-2 h-full lg:mr-2 p-8 text-start flex flex-col backdrop-blur-sm">
+            class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 lg:border-l-0 dark:border-gray-300 lg:col-span-2 h-full lg:mr-2 p-8 text-start flex flex-col backdrop-blur-sm">
             <h3 class="text-2xl font-semibold mb-4">Sobre Mim</h3>
             <p class="mb-3">
                 Sou desenvolvedor Full Stack com foco em resolver problemas com código limpo, soluções escaláveis e
