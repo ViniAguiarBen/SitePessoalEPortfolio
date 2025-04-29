@@ -1,7 +1,27 @@
+// File: animations.js
+
 import { animate, inView, hover } from "motion";
 
+const SELECTORS = {
+    motionLogo: ".motion-logo",
+    motionCard: ".motion-card",
+    motionFadeHeading: "h2[data-motion='transition:fade']",
+    hoverTargets: "p, h1, h2, h3, h4, h5, h6, .social-icon, .photo, .motion-logo",
+    trailsContainer: "#cursor-trails",
+    starsContainer: "#stars-container"
+};
+
+const CONFIG = {
+    numTrails: 12,
+    trailInitialOpacity: 0.5,
+    numStars: 50,
+    starMoveFactor: 30
+};
+
 export function initAnimations() {
-    animate(".motion-logo", {
+    if (!document.querySelector(SELECTORS.motionLogo)) return;
+
+    animate(SELECTORS.motionLogo, {
         opacity: [0, 1],
         transform: ["translateY(-200px)", "translateY(0px)"]
     }, {
@@ -9,10 +29,9 @@ export function initAnimations() {
         easing: "ease-out",
     });
 
+    animate(SELECTORS.motionFadeHeading, { opacity: [0, 1], y: [-50, 0] }, { duration: 1 });
 
-    animate("h2[data-motion='transition:fade']", { opacity: [0, 1], y: [-50, 0] }, { duration: 1 });
-
-    const cards = document.querySelectorAll(".motion-card");
+    const cards = document.querySelectorAll(SELECTORS.motionCard);
     cards.forEach((el, i) => {
         inView(el, () => {
             animate(el, { opacity: [0, 1], y: [30, 0] }, {
@@ -23,22 +42,22 @@ export function initAnimations() {
         });
     });
 
-    hover("p, h1, h2, h3, h4, h5, h6, .social-icon, .photo, .motion-logo", (element) => {
+    hover(SELECTORS.hoverTargets, (element) => {
         animate(element, { scale: 1.05 });
         return () => animate(element, { scale: 1 });
     });
 }
+
 export function initCursorTrail() {
-    const trailsContainer = document.getElementById('cursor-trails');
+    const trailsContainer = document.querySelector(SELECTORS.trailsContainer);
+    if (!trailsContainer) return;
 
-    const NUM_TRAILS = 12;
     const trails = [];
+    let mouseMoved = false;
 
-    let mouseMoved = false; // NOVO: controla se o mouse já foi mexido
-
-    for (let i = 0; i < NUM_TRAILS; i++) {
+    for (let i = 0; i < CONFIG.numTrails; i++) {
         const el = document.createElement('div');
-        el.className = 'trail bg-black dark:bg-white rounded-full opacity-0 w-4 h-4 absolute top-0 left-0 transform -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300'; // opacity inicial 0
+        el.className = 'trail bg-black dark:bg-white rounded-full opacity-0 w-4 h-4 absolute top-0 left-0 transform -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300';
         trailsContainer.appendChild(el);
         trails.push({
             el,
@@ -50,18 +69,19 @@ export function initCursorTrail() {
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
 
-    window.addEventListener('mousemove', (e) => {
+    const mouseMoveHandler = (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
 
         if (!mouseMoved) {
-            // Primeira vez que o mouse mexeu, mostrar as bolinhas
             trails.forEach(trail => {
-                trail.el.style.opacity = '0.5';
+                trail.el.style.opacity = CONFIG.trailInitialOpacity.toString();
             });
             mouseMoved = true;
         }
-    });
+    };
+
+    window.addEventListener('mousemove', mouseMoveHandler);
 
     function animateTrails() {
         let prevX = mouseX;
@@ -71,7 +91,7 @@ export function initCursorTrail() {
             trail.x += (prevX - trail.x) * 0.4;
             trail.y += (prevY - trail.y) * 0.4;
 
-            trail.el.style.transform = `translate3d(${trail.x}px, ${trail.y}px, 0) scale(${(NUM_TRAILS - index) / NUM_TRAILS})`;
+            trail.el.style.transform = `translate3d(${trail.x}px, ${trail.y}px, 0) scale(${(CONFIG.numTrails - index) / CONFIG.numTrails})`;
 
             prevX = trail.x;
             prevY = trail.y;
@@ -81,15 +101,22 @@ export function initCursorTrail() {
     }
 
     animateTrails();
+
+    // Return a destroy function
+    return () => {
+        window.removeEventListener('mousemove', mouseMoveHandler);
+    };
 }
+
 export function initStarsBackground() {
-    const container = document.getElementById('stars-container');
-    const NUM_STARS = 50;
+    const container = document.querySelector(SELECTORS.starsContainer);
+    if (!container) return;
+
     const stars = [];
 
-    for (let i = 0; i < NUM_STARS; i++) {
+    for (let i = 0; i < CONFIG.numStars; i++) {
         const star = document.createElement('div');
-        const size = Math.random() * 2 + 1; // tamanho entre 1px e 3px
+        const size = Math.random() * 2 + 1;
 
         star.style.width = `${size}px`;
         star.style.height = `${size}px`;
@@ -102,15 +129,22 @@ export function initStarsBackground() {
         stars.push({ el: star, x: parseFloat(star.style.left), y: parseFloat(star.style.top) });
     }
 
-    window.addEventListener('mousemove', (e) => {
-        const percentX = e.clientX / window.innerWidth - 0.5; // -0.5 até 0.5
+    const mouseMoveHandler = (e) => {
+        const percentX = e.clientX / window.innerWidth - 0.5;
         const percentY = e.clientY / window.innerHeight - 0.5;
 
         stars.forEach((star, index) => {
-            const moveX = percentX * (index / NUM_STARS) * 30; // movimento sutil
-            const moveY = percentY * (index / NUM_STARS) * 30;
+            const moveX = percentX * (index / CONFIG.numStars) * CONFIG.starMoveFactor;
+            const moveY = percentY * (index / CONFIG.numStars) * CONFIG.starMoveFactor;
 
             star.el.style.transform = `translate(${moveX}px, ${moveY}px)`;
         });
-    });
+    };
+
+    window.addEventListener('mousemove', mouseMoveHandler);
+
+    // Return a destroy function
+    return () => {
+        window.removeEventListener('mousemove', mouseMoveHandler);
+    };
 }

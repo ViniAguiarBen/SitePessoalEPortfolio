@@ -1,3 +1,5 @@
+// File: language-switcher.js
+
 const translations = {
     pt: {
         nome: "Vini Aguiar",
@@ -32,27 +34,32 @@ const translations = {
 };
 
 function updateLanguage(lang) {
-    document.getElementById('nome').textContent = translations[lang].nome;
-    document.getElementById('cargo').textContent = translations[lang].cargo;
+    const mapping = [
+        { selector: '#nome', key: 'nome' },
+        { selector: '#cargo', key: 'cargo' },
+        { selector: '#card-bio h3', key: 'nomeCompleto' },
+        { selector: '#card-bio p', key: 'bioCurta' },
+        { selector: '#card-sobre h3', key: 'sobreTitulo' },
+        { selector: '#card-curriculo h3', key: 'curriculoTitulo' },
+        { selector: '#card-curriculo a', key: 'verCurriculo' }
+    ];
 
-    // Atualizar Bio
-    document.querySelector('#card-bio h3').textContent = translations[lang].nomeCompleto;
-    document.querySelector('#card-bio p').textContent = translations[lang].bioCurta;
+    mapping.forEach(({ selector, key }) => {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = translations[lang][key];
+    });
 
-    // Atualizar Sobre Mim
-    document.querySelector('#card-sobre h3').textContent = translations[lang].sobreTitulo;
+    const sobreTexts = ['sobreTexto1', 'sobreTexto2', 'sobreTexto3'];
     const sobreParagraphs = document.querySelectorAll('#card-sobre p');
-    sobreParagraphs[0].textContent = translations[lang].sobreTexto1;
-    sobreParagraphs[1].textContent = translations[lang].sobreTexto2;
-    sobreParagraphs[2].textContent = translations[lang].sobreTexto3;
+    sobreParagraphs.forEach((p, i) => {
+        if (translations[lang][sobreTexts[i]]) p.textContent = translations[lang][sobreTexts[i]];
+    });
 
-    // Atualizar Currículo
-    document.querySelector('#card-curriculo h3').textContent = translations[lang].curriculoTitulo;
-    const curriculoItems = document.querySelectorAll('#card-curriculo p.text-lg');
-    curriculoItems[0].textContent = translations[lang].experiencia;
-    curriculoItems[1].textContent = translations[lang].habilidades;
-    curriculoItems[2].textContent = translations[lang].formacao;
-    document.querySelector('#card-curriculo a').textContent = translations[lang].verCurriculo;
+    const curriculoItems = ['experiencia', 'habilidades', 'formacao'];
+    const curriculoParagraphs = document.querySelectorAll('#card-curriculo p.text-lg');
+    curriculoParagraphs.forEach((p, i) => {
+        if (translations[lang][curriculoItems[i]]) p.textContent = translations[lang][curriculoItems[i]];
+    });
 
     highlightSelectedLanguage(lang);
     localStorage.setItem('selectedLanguage', lang);
@@ -76,10 +83,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const langPtBtn = document.getElementById('lang-pt');
     const langEnBtn = document.getElementById('lang-en');
 
-    langPtBtn.addEventListener('click', () => updateLanguage('pt'));
-    langEnBtn.addEventListener('click', () => updateLanguage('en'));
+    if (langPtBtn) langPtBtn.addEventListener('click', () => updateLanguage('pt'));
+    if (langEnBtn) langEnBtn.addEventListener('click', () => updateLanguage('en'));
 
-    // Quando a página carregar, verificar se já tem idioma salvo
-    const savedLang = localStorage.getItem('selectedLanguage') || 'pt'; // padrão: português
+    const savedLang = localStorage.getItem('selectedLanguage') || 'pt';
     updateLanguage(savedLang);
 });
