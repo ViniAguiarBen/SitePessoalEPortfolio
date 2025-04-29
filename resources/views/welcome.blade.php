@@ -13,7 +13,6 @@
 
     <title>Vini Aguiar - Desenvolvedor Full Stack</title>
 
-    <link rel="shortcut icon" type="image/svg+xml" href="{{asset('imgs/logo.svg')}}">
     <link rel="icon" type="image/svg+xml" href="{{asset('imgs/logo.svg')}}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com" fetchpriority="high">
@@ -49,7 +48,7 @@
     <!-- Agrupando botão de tema + idiomas -->
     <div class="flex items-center gap-4">
         <!-- Botões de idioma -->
-        <div class="flex items-center gap-2">
+        <nav class="flex items-center gap-4" aria-label="Language and Theme Toggle">
             <button id="lang-pt" aria-label="Mudar para Português"
                     class="px-3 py-1 text-sm rounded-full border text-current hover:text-white dark:hover:text-black border-gray-700 dark:border-gray-700 hover:bg-black dark:hover:bg-white transition-all duration-500 cursor-pointer">
                 BR
@@ -59,7 +58,7 @@
                 EN
             </button>
 
-        </div>
+        </nav>
         <!-- Botão de alternar tema -->
         <button id="toggle-theme"
                 aria-label="Alternar entre tema claro e escuro"
@@ -78,7 +77,8 @@
         <p class="text-lg md:text-3xl mt-6 font-light" id="cargo">Desenvolvedor Full Stack</p>
     </section>
 
-    <section id="sobre" class="mt-12 grid grid-cols-1 md:grid-cols-4 gap-6 lg:gap-0 items-center text-center md:text-start">
+    <section id="sobre"
+             class="mt-12 grid grid-cols-1 md:grid-cols-4 gap-6 lg:gap-0 items-center text-center md:text-start">
 
         <div
             id="card-bio"
@@ -188,5 +188,9 @@
     <!-- Trails serão criados via JS -->
 </div>
 <div id="stars-container" class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none"></div>
+<footer class="text-center py-4 text-sm text-gray-500 dark:text-gray-400">
+    © 2025 Vinicius de Aguiar Benvinda. Todos os direitos reservados.
+</footer>
+
 </body>
 </html>
