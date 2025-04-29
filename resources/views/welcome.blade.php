@@ -81,7 +81,7 @@
 
         <div
             id="card-bio"
-            class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center lg:backdrop-blur-sm">
+            class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center backdrop-blur-sm">
             <div class="photo w-32 h-32 mx-auto rounded-full overflow-hidden">
                 <img src="{{asset('imgs/vini.webp')}}" alt="Foto de Vinicius de Aguiar Benvinda"
                      class="object-cover w-full h-full" loading="lazy"/>
