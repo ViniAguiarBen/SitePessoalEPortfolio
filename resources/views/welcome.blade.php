@@ -39,6 +39,14 @@
             z-index: -10;
             /* Bem lá atrás */
         }
+
+        /* Mobile: reduzir texto do Sobre Mim */
+        @media (max-width: 767px) {
+            #card-sobre p:nth-of-type(2),
+            #card-sobre p:nth-of-type(3) {
+                display: none;
+            }
+        }
     </style>
 </head>
 
