@@ -159,25 +159,6 @@
                         </a>
                     </li>
                     <li>
-                        <a href="https://modernaambientes.com.br/" target="_blank" rel="noopener noreferrer"
-                            class="social-icon flex items-center justify-between w-full gap-3 px-4 py-3 rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black overflow-hidden transition-all duration-300">
-                            <span class="flex items-center gap-3 min-w-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="w-5 h-5 shrink-0">
-                                    <path
-                                        d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.32 6H16.2a15.7 15.7 0 00-1.64-3.69A8.03 8.03 0 0118.32 8zM12 4.06c.74.94 1.36 2.16 1.82 3.44H10.2C10.64 6.22 11.27 5 12 4.06zM8.44 8H5.68a8.03 8.03 0 013.76-3.69A15.7 15.7 0 008.44 8zm0 2a17.7 17.7 0 000 4h7.12a17.7 17.7 0 000-4H8.44zM5.68 16h2.76a15.7 15.7 0 001.64 3.69A8.03 8.03 0 015.68 16zM12 19.94c-.74-.94-1.36-2.16-1.82-3.44h3.62c-.46 1.28-1.08 2.5-1.8 3.44zM15.56 16h2.76a8.03 8.03 0 01-3.76 3.69A15.7 15.7 0 0015.56 16z" />
-                                </svg>
-                                <span class="truncate">modernaambientes.com.br</span>
-                            </span>
-                            <span class="opacity-60 shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="w-5 h-5 shrink-0">
-                                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z" />
-                                </svg>
-                            </span>
-                        </a>
-                    </li>
-                    <li>
                         <a href="https://fluxomed.vaguiarb.dev/" target="_blank" rel="noopener noreferrer"
                             class="social-icon flex items-center justify-between w-full gap-3 px-4 py-3 rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black overflow-hidden transition-all duration-300">
                             <span class="flex items-center gap-3 min-w-0">
@@ -206,6 +187,25 @@
                                         d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.32 6H16.2a15.7 15.7 0 00-1.64-3.69A8.03 8.03 0 0118.32 8zM12 4.06c.74.94 1.36 2.16 1.82 3.44H10.2C10.64 6.22 11.27 5 12 4.06zM8.44 8H5.68a8.03 8.03 0 013.76-3.69A15.7 15.7 0 008.44 8zm0 2a17.7 17.7 0 000 4h7.12a17.7 17.7 0 000-4H8.44zM5.68 16h2.76a15.7 15.7 0 001.64 3.69A8.03 8.03 0 015.68 16zM12 19.94c-.74-.94-1.36-2.16-1.82-3.44h3.62c-.46 1.28-1.08 2.5-1.8 3.44zM15.56 16h2.76a8.03 8.03 0 01-3.76 3.69A15.7 15.7 0 0015.56 16z" />
                                 </svg>
                                 <span class="truncate">woodwork.vaguiarb.dev</span>
+                            </span>
+                            <span class="opacity-60 shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-5 h-5 shrink-0">
+                                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z" />
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://modernaambientes.com.br/" target="_blank" rel="noopener noreferrer"
+                            class="social-icon flex items-center justify-between w-full gap-3 px-4 py-3 rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black overflow-hidden transition-all duration-300">
+                            <span class="flex items-center gap-3 min-w-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class="w-5 h-5 shrink-0">
+                                    <path
+                                        d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.32 6H16.2a15.7 15.7 0 00-1.64-3.69A8.03 8.03 0 0118.32 8zM12 4.06c.74.94 1.36 2.16 1.82 3.44H10.2C10.64 6.22 11.27 5 12 4.06zM8.44 8H5.68a8.03 8.03 0 013.76-3.69A15.7 15.7 0 008.44 8zm0 2a17.7 17.7 0 000 4h7.12a17.7 17.7 0 000-4H8.44zM5.68 16h2.76a15.7 15.7 0 001.64 3.69A8.03 8.03 0 015.68 16zM12 19.94c-.74-.94-1.36-2.16-1.82-3.44h3.62c-.46 1.28-1.08 2.5-1.8 3.44zM15.56 16h2.76a8.03 8.03 0 01-3.76 3.69A15.7 15.7 0 0015.56 16z" />
+                                </svg>
+                                <span class="truncate">modernaambientes.com.br</span>
                             </span>
                             <span class="opacity-60 shrink-0">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
