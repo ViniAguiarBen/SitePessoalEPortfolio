@@ -125,13 +125,14 @@
 
             <div id="card-contatos"
                 class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-start flex flex-col backdrop-blur-sm">
-                <h3 class="text-2xl font-semibold mb-3">Arcade</h3>
+                <h3 class="hidden lg:block text-2xl font-semibold">Arcade</h3>
+                <h1 class="hidden lg:block text-sm font-semibold mb-3">Use as setas do teclado</h1>
                 <div
-                    class="relative h-36 md:h-40 rounded-lg border border-dashed border-gray-700 dark:border-gray-300 overflow-hidden">
+                    class="relative h-36 md:h-40 rounded-lg border border-dashed border-gray-700 dark:border-gray-300 overflow-hidden hidden lg:block">
                     <canvas id="mini-game" class="absolute inset-0 w-full h-full"></canvas>
                 </div>
-                <div class="mt-4 border-t border-gray-700 dark:border-gray-300"></div>
-                <h4 class="mt-3 mb-2 text-sm font-semibold tracking-wide uppercase opacity-80">Contatos - Projetos</h4>
+                <div class=" hidden lg:block mt-4 border-t border-gray-700 dark:border-gray-300"></div>
+                <h4 class="lg:mt-3 mb-2 text-sm font-semibold tracking-wide uppercase opacity-80">Contatos - Projetos</h4>
                 <div class="flex items-center gap-3">
                     <a href="https://github.com/ViniciusAguiarBenvinda" target="_blank" rel="noopener noreferrer"
                         class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
