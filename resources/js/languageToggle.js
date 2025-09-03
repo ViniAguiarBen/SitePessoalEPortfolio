@@ -7,7 +7,7 @@ const translations = {
         bioCurta: "Amo música, design, programação e um bom café.",
         cargo: "Desenvolvedor & UX/UI Designer",
         sobreTitulo: "Sobre Mim",
-        sobreTexto1: "Sou desenvolvedor e UX/UI designer, apaixonado por criar experiências digitais intuitivas e funcionais. Tenho mais de 3 anos de experiência com Laravel, WordPress, Flutter, n8n e APIs como OpenAI e Asaas.",
+        sobreTexto1: "Sou desenvolvedor e UX/UI designer, apaixonado por criar experiências digitais intuitivas e funcionais. Tenho mais de 6 anos de experiência com Laravel, WordPress, Flutter, n8n e APIs como OpenAI e Asaas.",
         sobreTexto2: "Atuo no desenvolvimento de sites, sistemas web, automações e apps sob demanda, com foco em design centrado no usuário. Também trabalho com infraestrutura usando Docker e servidores Linux.",
         sobreTexto3: "Gosto de transformar ideias em soluções reais, unindo tecnologia, criatividade e responsabilidade em cada projeto.",
     },
@@ -17,7 +17,7 @@ const translations = {
         bioCurta: "I love music, design, coding and a good coffee.",
         cargo: "Developer & UX/UI Designer",
         sobreTitulo: "About Me",
-        sobreTexto1: "I am a developer and UX/UI designer passionate about creating intuitive and functional digital experiences. I have over 3 years of experience with Laravel, WordPress, Flutter, n8n, and APIs like OpenAI and Asaas.",
+        sobreTexto1: "I am a developer and UX/UI designer passionate about creating intuitive and functional digital experiences. I have over 6 years of experience with Laravel, WordPress, Flutter, n8n, and APIs like OpenAI and Asaas.",
         sobreTexto2: "I work on website development, web systems, automations, and custom apps, always focusing on user-centered design. I also handle infrastructure using Docker and Linux servers.",
         sobreTexto3: "I enjoy turning ideas into real solutions, combining technology, creativity, and responsibility in every project.",
     }

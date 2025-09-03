@@ -90,7 +90,7 @@
         </section>
 
         <section id="sobre"
-            class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-0 items-center text-center md:text-start">
+            class="mt-12 grid grid-cols-1 md:grid-cols-4 gap-6 lg:gap-0 items-center text-center md:text-start">
 
             <div id="card-bio"
                 class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center backdrop-blur-sm">
@@ -123,101 +123,52 @@
                 </p>
             </div>
 
-        </section>
-
-        <section id="portfolio" class="mt-12">
-            <div
-                class="motion-card mx-auto w-full rounded-xl border border-gray-700 dark:border-gray-300 p-8 text-start backdrop-blur-sm">
-                <div class="flex items-center gap-3 mb-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
-                        <path
-                            d="M10 3a1 1 0 00-1 1v1H7a3 3 0 00-3 3v9a3 3 0 003 3h10a3 3 0 003-3V8a3 3 0 00-3-3h-2V4a1 1 0 00-1-1h-4zm5 3H9V4h6v2z" />
-                    </svg>
-                    <h3 class="text-2xl font-semibold">Portfólio</h3>
+            <div id="card-contatos"
+                class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-start flex flex-col gap-5 backdrop-blur-sm">
+                <h3 class="text-2xl font-semibold">Conexões</h3>
+                <p class="text-sm text-gray-600 dark:text-gray-300">Portfólios, interesses e contato — tudo em um só
+                    lugar.</p>
+                <div class="flex items-center gap-3">
+                    <a href="https://github.com/seu-usuario" target="_blank" rel="noopener noreferrer"
+                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
+                        <span class="sr-only">GitHub</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                            <path
+                                d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.12-1.49-1.12-1.49-.92-.64.07-.63.07-.63 1.02.07 1.56 1.07 1.56 1.07.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05.8-.23 1.66-.34 2.52-.34s1.72.11 2.52.34c1.9-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.08.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.48A10.04 10.04 0 0022 12.26C22 6.58 17.52 2 12 2z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/seu-usuario" target="_blank" rel="noopener noreferrer"
+                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
+                        <span class="sr-only">LinkedIn</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                            <path
+                                d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.91 1.64-1.86 3.38-1.86 3.62 0 4.29 2.38 4.29 5.48v6.27zM5.34 7.44a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45z" />
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com/seu-usuario" target="_blank" rel="noopener noreferrer"
+                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
+                        <span class="sr-only">Instagram</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                            class="w-6 h-6">
+                            <path
+                                d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3a5 5 0 110 10 5 5 0 010-10zm6.5-.75a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 9a3 3 0 100 6 3 3 0 000-6z" />
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/5599999999999" target="_blank" rel="noopener noreferrer"
+                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
+                        <span class="sr-only">WhatsApp</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                            class="w-6 h-6">
+                            <path
+                                d="M20.52 3.48A11.5 11.5 0 003.45 20.55L2 22l1.52-.4a11.5 11.5 0 0014.95-14.95L22 2l-1.48 1.48zM6.5 19.1l-.93.24.25-.9.4-1.48-.1-.15a9.5 9.5 0 111.55 1.55l-.15-.1-1.02.84zm12.2-6.85A7.75 7.75 0 016.83 18.1l.23-.9.14-.51a.75.75 0 01.24-.39l.53-.47c.15-.14.37-.17.56-.09.94.41 2.02.64 3.18.64a7.75 7.75 0 007.03-10.68.57.57 0 00-.09-.18l-.5-.53a.75.75 0 00-.39-.24l-.51-.14-.9-.23A7.75 7.75 0 0118.7 12.25z" />
+                        </svg>
+                    </a>
                 </div>
-                <p class="text-sm text-gray-600 dark:text-gray-300 mb-6">Seleção de projetos e clientes em que atuei.
-                </p>
-
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <li>
-                        <a href="https://www.terezadiello.com.br/" target="_blank" rel="noopener noreferrer"
-                            class="social-icon flex items-center justify-between w-full gap-3 px-4 py-3 rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black overflow-hidden transition-all duration-300">
-                            <span class="flex items-center gap-3 min-w-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="w-5 h-5 shrink-0">
-                                    <path
-                                        d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.32 6H16.2a15.7 15.7 0 00-1.64-3.69A8.03 8.03 0 0118.32 8zM12 4.06c.74.94 1.36 2.16 1.82 3.44H10.2C10.64 6.22 11.27 5 12 4.06zM8.44 8H5.68a8.03 8.03 0 013.76-3.69A15.7 15.7 0 008.44 8zm0 2a17.7 17.7 0 000 4h7.12a17.7 17.7 0 000-4H8.44zM5.68 16h2.76a15.7 15.7 0 001.64 3.69A8.03 8.03 0 015.68 16zM12 19.94c-.74-.94-1.36-2.16-1.82-3.44h3.62c-.46 1.28-1.08 2.5-1.8 3.44zM15.56 16h2.76a8.03 8.03 0 01-3.76 3.69A15.7 15.7 0 0015.56 16z" />
-                                </svg>
-                                <span class="truncate">terezadiello.com.br</span>
-                            </span>
-                            <span class="opacity-60 shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="w-5 h-5 shrink-0">
-                                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z" />
-                                </svg>
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://fluxomed.vaguiarb.dev/" target="_blank" rel="noopener noreferrer"
-                            class="social-icon flex items-center justify-between w-full gap-3 px-4 py-3 rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black overflow-hidden transition-all duration-300">
-                            <span class="flex items-center gap-3 min-w-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="w-5 h-5 shrink-0">
-                                    <path
-                                        d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.32 6H16.2a15.7 15.7 0 00-1.64-3.69A8.03 8.03 0 0118.32 8zM12 4.06c.74.94 1.36 2.16 1.82 3.44H10.2C10.64 6.22 11.27 5 12 4.06zM8.44 8H5.68a8.03 8.03 0 013.76-3.69A15.7 15.7 0 008.44 8zm0 2a17.7 17.7 0 000 4h7.12a17.7 17.7 0 000-4H8.44zM5.68 16h2.76a15.7 15.7 0 001.64 3.69A8.03 8.03 0 015.68 16zM12 19.94c-.74-.94-1.36-2.16-1.82-3.44h3.62c-.46 1.28-1.08 2.5-1.8 3.44zM15.56 16h2.76a8.03 8.03 0 01-3.76 3.69A15.7 15.7 0 0015.56 16z" />
-                                </svg>
-                                <span class="truncate">fluxomed.vaguiarb.dev</span>
-                            </span>
-                            <span class="opacity-60 shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="w-5 h-5 shrink-0">
-                                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z" />
-                                </svg>
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://woodwork.vaguiarb.dev/" target="_blank" rel="noopener noreferrer"
-                            class="social-icon flex items-center justify-between w-full gap-3 px-4 py-3 rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black overflow-hidden transition-all duration-300">
-                            <span class="flex items-center gap-3 min-w-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="w-5 h-5 shrink-0">
-                                    <path
-                                        d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.32 6H16.2a15.7 15.7 0 00-1.64-3.69A8.03 8.03 0 0118.32 8zM12 4.06c.74.94 1.36 2.16 1.82 3.44H10.2C10.64 6.22 11.27 5 12 4.06zM8.44 8H5.68a8.03 8.03 0 013.76-3.69A15.7 15.7 0 008.44 8zm0 2a17.7 17.7 0 000 4h7.12a17.7 17.7 0 000-4H8.44zM5.68 16h2.76a15.7 15.7 0 001.64 3.69A8.03 8.03 0 015.68 16zM12 19.94c-.74-.94-1.36-2.16-1.82-3.44h3.62c-.46 1.28-1.08 2.5-1.8 3.44zM15.56 16h2.76a8.03 8.03 0 01-3.76 3.69A15.7 15.7 0 0015.56 16z" />
-                                </svg>
-                                <span class="truncate">woodwork.vaguiarb.dev</span>
-                            </span>
-                            <span class="opacity-60 shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="w-5 h-5 shrink-0">
-                                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z" />
-                                </svg>
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://modernaambientes.com.br/" target="_blank" rel="noopener noreferrer"
-                            class="social-icon flex items-center justify-between w-full gap-3 px-4 py-3 rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black overflow-hidden transition-all duration-300">
-                            <span class="flex items-center gap-3 min-w-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="w-5 h-5 shrink-0">
-                                    <path
-                                        d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.32 6H16.2a15.7 15.7 0 00-1.64-3.69A8.03 8.03 0 0118.32 8zM12 4.06c.74.94 1.36 2.16 1.82 3.44H10.2C10.64 6.22 11.27 5 12 4.06zM8.44 8H5.68a8.03 8.03 0 013.76-3.69A15.7 15.7 0 008.44 8zm0 2a17.7 17.7 0 000 4h7.12a17.7 17.7 0 000-4H8.44zM5.68 16h2.76a15.7 15.7 0 001.64 3.69A8.03 8.03 0 015.68 16zM12 19.94c-.74-.94-1.36-2.16-1.82-3.44h3.62c-.46 1.28-1.08 2.5-1.8 3.44zM15.56 16h2.76a8.03 8.03 0 01-3.76 3.69A15.7 15.7 0 0015.56 16z" />
-                                </svg>
-                                <span class="truncate">modernaambientes.com.br</span>
-                            </span>
-                            <span class="opacity-60 shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="w-5 h-5 shrink-0">
-                                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z" />
-                                </svg>
-                            </span>
-                        </a>
-                    </li>
-                </ul>
             </div>
+
         </section>
+
+        <!-- seção de portfólio removida a pedido -->
     </main>
     <div id="cursor-trails" class="hidden lg:block pointer-events-none fixed top-0 left-0 w-full h-full z-50">
         <!-- Trails serão criados via JS -->
