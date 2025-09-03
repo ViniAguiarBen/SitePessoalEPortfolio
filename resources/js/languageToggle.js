@@ -11,6 +11,7 @@ const translations = {
         sobreTexto2: "Atuo no desenvolvimento de sites, sistemas web, automações e apps sob demanda, com foco em design centrado no usuário. Também trabalho com infraestrutura usando Docker e servidores Linux.",
         sobreTexto3: "Gosto de transformar ideias em soluções reais, unindo tecnologia, criatividade e responsabilidade em cada projeto.",
         arcadeTitulo: "Arcade",
+        arcadeSub: "Use as setas do teclado",
         contatosTitulo: "Contatos - Projetos",
         introTitulo: "Clique para Jogar",
         introSub: "Use as setas do teclado",
@@ -27,6 +28,7 @@ const translations = {
         sobreTexto2: "I work on website development, web systems, automations, and custom apps, always focusing on user-centered design. I also handle infrastructure using Docker and Linux servers.",
         sobreTexto3: "I enjoy turning ideas into real solutions, combining technology, creativity, and responsibility in every project.",
         arcadeTitulo: "Arcade",
+        arcadeSub: "Use the arrow keys",
         contatosTitulo: "Contacts - Projects",
         introTitulo: "Click to Play",
         introSub: "Use the arrow keys",
@@ -43,6 +45,7 @@ function updateLanguage(lang) {
         { selector: '#card-bio p', key: 'bioCurta' },
         { selector: '#card-sobre h3', key: 'sobreTitulo' },
         { selector: '#card-contatos h3', key: 'arcadeTitulo' },
+        { selector: '#card-contatos h1', key: 'arcadeSub' },
         { selector: '#card-contatos h4', key: 'contatosTitulo' },
     ];
 
