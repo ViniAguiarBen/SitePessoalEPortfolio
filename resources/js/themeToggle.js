@@ -34,6 +34,10 @@ export function initThemeToggle() {
         }
 
         updateThemeIcon();
+        try {
+            const detail = { dark: root.classList.contains('dark') };
+            window.dispatchEvent(new CustomEvent('themechange', { detail }));
+        } catch (e) { /* noop */ }
     });
 
     updateThemeIcon();

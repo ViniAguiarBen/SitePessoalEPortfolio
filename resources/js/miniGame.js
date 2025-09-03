@@ -27,7 +27,8 @@ export function initMiniGame(canvasId = 'mini-game') {
         lastSpawn: 0,
         gameOver: false,
         running: false,
-        t: 0
+        t: 0,
+        themeFadeEndAt: 0
     };
 
     // Resize to element size (CSS px), ajustando resolução física por dpr
@@ -52,6 +53,24 @@ export function initMiniGame(canvasId = 'mini-game') {
     window.addEventListener('resize', () => {
         resizeCanvas();
         if (!state.running && !state.gameOver) drawIntro();
+    });
+
+    // Redesenhar em trocas de tema sem recarregar
+    window.addEventListener('themechange', () => {
+        const DURATION_MS = 800;
+        if (!state.running && !state.gameOver) {
+            // animar a intro por 300ms
+            const start = performance.now();
+            function step(ts) {
+                const p = Math.min(1, (ts - start) / DURATION_MS);
+                drawIntro(p);
+                if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        } else {
+            // jogo rodando: fade-in dentro do loop
+            state.themeFadeEndAt = performance.now() + DURATION_MS;
+        }
     });
 
 
@@ -145,6 +164,18 @@ export function initMiniGame(canvasId = 'mini-game') {
     function draw() {
         const W = canvas.width / dpr, H = canvas.height / dpr;
         ctx.clearRect(0, 0, W, H);
+        // tema: aplicar fade quando necessário
+        let baseAlpha = 1;
+        if (state.themeFadeEndAt) {
+            const remaining = state.themeFadeEndAt - performance.now();
+            if (remaining > 0) {
+                baseAlpha = 1 - Math.max(0, remaining) / 300;
+            } else {
+                state.themeFadeEndAt = 0;
+            }
+        }
+        ctx.save();
+        ctx.globalAlpha = baseAlpha;
         // grid background for tech feel
         ctx.save();
         ctx.globalAlpha = 0.15;
@@ -193,6 +224,7 @@ export function initMiniGame(canvasId = 'mini-game') {
             ctx.font = `600 ${subSize}px Inter, sans-serif`;
             ctx.fillText(i18n.overSub, W / 2, centerY + subSize * 0.2);
         }
+        ctx.restore();
     }
 
     function loop(timestamp) {
@@ -268,9 +300,11 @@ export function initMiniGame(canvasId = 'mini-game') {
     }
 
     // Intro screen
-    function drawIntro() {
+    function drawIntro(alpha = 1) {
         const W = canvas.width / dpr, H = canvas.height / dpr;
         ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        ctx.globalAlpha = alpha;
         ctx.save();
         ctx.globalAlpha = 0.15;
         const step = 16;
@@ -297,6 +331,7 @@ export function initMiniGame(canvasId = 'mini-game') {
         ctx.fillText(i18n.introTitle, W / 2, centerY - titleSize * 0.6);
         ctx.font = `600 ${subSize}px Inter, sans-serif`;
         ctx.fillText(i18n.introSub, W / 2, centerY + subSize * 0.2);
+        ctx.restore();
     }
 
     drawIntro();
