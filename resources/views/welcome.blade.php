@@ -125,31 +125,47 @@
 
             <div id="card-contatos"
                 class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-start flex flex-col backdrop-blur-sm">
-                <h3 class="text-2xl font-semibold mb-2">Conexões</h3>
-                <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Portfólios, interesses e contato — tudo em um só lugar.</p>
-                <div class="relative h-40 md:h-48 rounded-lg border border-dashed border-gray-700 dark:border-gray-300 overflow-hidden">
+                <h3 class="text-2xl font-semibold mb-3">Arcade</h3>
+                <div
+                    class="relative h-36 md:h-40 rounded-lg border border-dashed border-gray-700 dark:border-gray-300 overflow-hidden">
                     <canvas id="mini-game" class="absolute inset-0 w-full h-full"></canvas>
                 </div>
-                <div class="mt-4 flex items-center justify-between">
+                <div class="mt-4 border-t border-gray-700 dark:border-gray-300"></div>
+                <h4 class="mt-3 mb-2 text-sm font-semibold tracking-wide uppercase opacity-80">Contatos</h4>
+                <div class="flex items-center justify-between">
                     <a href="https://github.com/seu-usuario" target="_blank" rel="noopener noreferrer"
                         class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
                         <span class="sr-only">GitHub</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.12-1.49-1.12-1.49-.92-.64.07-.63.07-.63 1.02.07 1.56 1.07 1.56 1.07.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05.8-.23 1.66-.34 2.52-.34s1.72.11 2.52.34c1.9-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.08.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.48A10.04 10.04 0 0022 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                            <path
+                                d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.12-1.49-1.12-1.49-.92-.64.07-.63.07-.63 1.02.07 1.56 1.07 1.56 1.07.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05.8-.23 1.66-.34 2.52-.34s1.72.11 2.52.34c1.9-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.08.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.48A10.04 10.04 0 0022 12.26C22 6.58 17.52 2 12 2z" />
+                        </svg>
                     </a>
                     <a href="https://www.linkedin.com/in/seu-usuario" target="_blank" rel="noopener noreferrer"
                         class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
                         <span class="sr-only">LinkedIn</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.91 1.64-1.86 3.38-1.86 3.62 0 4.29 2.38 4.29 5.48v6.27zM5.34 7.44a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                            <path
+                                d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.91 1.64-1.86 3.38-1.86 3.62 0 4.29 2.38 4.29 5.48v6.27zM5.34 7.44a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45z" />
+                        </svg>
                     </a>
                     <a href="https://instagram.com/seu-usuario" target="_blank" rel="noopener noreferrer"
                         class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
                         <span class="sr-only">Instagram</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3a5 5 0 110 10 5 5 0 010-10zm6.5-.75a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 9a3 3 0 100 6 3 3 0 000-6z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                            class="w-6 h-6">
+                            <path
+                                d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3a5 5 0 110 10 5 5 0 010-10zm6.5-.75a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 9a3 3 0 100 6 3 3 0 000-6z" />
+                        </svg>
                     </a>
                     <a href="https://wa.me/5599999999999" target="_blank" rel="noopener noreferrer"
                         class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
                         <span class="sr-only">WhatsApp</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M20.52 3.48A11.5 11.5 0 003.45 20.55L2 22l1.52-.4a11.5 11.5 0 0014.95-14.95L22 2l-1.48 1.48zM6.5 19.1l-.93.24.25-.9.4-1.48-.1-.15a9.5 9.5 0 111.55 1.55l-.15-.1-1.02.84zm12.2-6.85A7.75 7.75 0 016.83 18.1l.23-.9.14-.51a.75.75 0 01.24-.39l.53-.47c.15-.14.37-.17.56-.09.94.41 2.02.64 3.18.64a7.75 7.75 0 007.03-10.68.57.57 0 00-.09-.18l-.5-.53a.75.75 0 00-.39-.24l-.51-.14-.9-.23A7.75 7.75 0 0118.7 12.25z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                            class="w-6 h-6">
+                            <path
+                                d="M20.52 3.48A11.5 11.5 0 003.45 20.55L2 22l1.52-.4a11.5 11.5 0 0014.95-14.95L22 2l-1.48 1.48zM6.5 19.1l-.93.24.25-.9.4-1.48-.1-.15a9.5 9.5 0 111.55 1.55l-.15-.1-1.02.84zm12.2-6.85A7.75 7.75 0 016.83 18.1l.23-.9.14-.51a.75.75 0 01.24-.39l.53-.47c.15-.14.37-.17.56-.09.94.41 2.02.64 3.18.64a7.75 7.75 0 007.03-10.68.57.57 0 00-.09-.18l-.5-.53a.75.75 0 00-.39-.24l-.51-.14-.9-.23A7.75 7.75 0 0118.7 12.25z" />
+                        </svg>
                     </a>
                 </div>
             </div>
