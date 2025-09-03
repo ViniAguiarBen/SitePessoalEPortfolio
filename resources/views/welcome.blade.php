@@ -82,15 +82,15 @@
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-6 py-4 lg:py-10">
+    <main class="max-w-6xl mx-auto px-6 py-2 lg:py-6">
         <section class="text-center">
             <h2 class="text-4xl sm:text-6xl md:text-8xl font-semibold" id="nome" data-motion="transition:fade">Vini
                 Aguiar</h2>
-            <p class="text-lg md:text-3xl mt-4 lg:mt-6 font-light" id="cargo">Desenvolvedor Full Stack</p>
+            <p class="text-lg md:text-3xl mt-2 lg:mt-4 font-light" id="cargo">Desenvolvedor Full Stack</p>
         </section>
 
         <section id="sobre"
-            class="mt-12 grid grid-cols-1 md:grid-cols-4 gap-6 lg:gap-0 items-center text-center md:text-start">
+            class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-6 lg:gap-0 items-center text-center md:text-start">
 
             <div id="card-bio"
                 class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-center backdrop-blur-sm">
@@ -178,7 +178,7 @@
         <!-- Trails serão criados via JS -->
     </div>
     <div id="stars-container" class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none"></div>
-    <footer class="text-center py-4 text-sm text-gray-500 dark:text-gray-400">
+    <footer class="text-center py-3 text-sm text-gray-500 dark:text-gray-400">
         © 2025 Vinicius de Aguiar Benvinda. Todos os direitos reservados.
     </footer>
 
