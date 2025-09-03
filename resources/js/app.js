@@ -3,6 +3,7 @@ import { initAnimations, initCursorTrail, initStarsBackground} from './animation
 import { splitText } from './splitText.js';
 import { initThemeToggle } from './themeToggle.js';
 import './languageToggle.js';
+import { initMiniGame } from './miniGame.js';
 
 window.addEventListener("DOMContentLoaded", () => {
     initStarsBackground();
@@ -11,4 +12,5 @@ window.addEventListener("DOMContentLoaded", () => {
     splitText("cargo", 1);
     initThemeToggle();
     initCursorTrail();
+    initMiniGame('mini-game');
 });
