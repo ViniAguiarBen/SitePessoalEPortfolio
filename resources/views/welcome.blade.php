@@ -132,39 +132,39 @@
                 </div>
                 <div class="mt-4 border-t border-gray-700 dark:border-gray-300"></div>
                 <h4 class="mt-3 mb-2 text-sm font-semibold tracking-wide uppercase opacity-80">Contatos</h4>
-                <div class="flex items-center justify-between">
-                    <a href="https://github.com/seu-usuario" target="_blank" rel="noopener noreferrer"
-                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
+                <div class="flex items-center gap-3">
+                    <a href="https://github.com/ViniciusAguiarBenvinda" target="_blank" rel="noopener noreferrer"
+                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
                         <span class="sr-only">GitHub</span>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
                             <path
                                 d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.12-1.49-1.12-1.49-.92-.64.07-.63.07-.63 1.02.07 1.56 1.07 1.56 1.07.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05.8-.23 1.66-.34 2.52-.34s1.72.11 2.52.34c1.9-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.08.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.48A10.04 10.04 0 0022 12.26C22 6.58 17.52 2 12 2z" />
                         </svg>
                     </a>
-                    <a href="https://www.linkedin.com/in/seu-usuario" target="_blank" rel="noopener noreferrer"
-                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
+                    <a href="https://www.linkedin.com/in/vinicius-aguiar000" target="_blank" rel="noopener noreferrer"
+                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
                         <span class="sr-only">LinkedIn</span>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
                             <path
                                 d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.91 1.64-1.86 3.38-1.86 3.62 0 4.29 2.38 4.29 5.48v6.27zM5.34 7.44a2.07 2.07 0 110-4.14 2.07 2.07 0 010 4.14zM7.12 20.45H3.56V9h3.56v11.45z" />
                         </svg>
                     </a>
-                    <a href="https://instagram.com/seu-usuario" target="_blank" rel="noopener noreferrer"
-                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
+                    <a href="https://instagram.com/_.viniaguiar" target="_blank" rel="noopener noreferrer"
+                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
                         <span class="sr-only">Instagram</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            class="w-6 h-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                            class="w-6 h-6" viewBox="0 0 16 16">
                             <path
-                                d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3a5 5 0 110 10 5 5 0 010-10zm6.5-.75a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 9a3 3 0 100 6 3 3 0 000-6z" />
+                                d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334" />
                         </svg>
                     </a>
-                    <a href="https://wa.me/5599999999999" target="_blank" rel="noopener noreferrer"
-                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
+                    <a href="https://wa.me/5561991464831" target="_blank" rel="noopener noreferrer"
+                        class="w-12 h-12 grid place-items-center rounded-lg border border-gray-700 dark:border-gray-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
                         <span class="sr-only">WhatsApp</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                            class="w-6 h-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-6 h-6"
+                            viewBox="0 0 16 16">
                             <path
-                                d="M20.52 3.48A11.5 11.5 0 003.45 20.55L2 22l1.52-.4a11.5 11.5 0 0014.95-14.95L22 2l-1.48 1.48zM6.5 19.1l-.93.24.25-.9.4-1.48-.1-.15a9.5 9.5 0 111.55 1.55l-.15-.1-1.02.84zm12.2-6.85A7.75 7.75 0 016.83 18.1l.23-.9.14-.51a.75.75 0 01.24-.39l.53-.47c.15-.14.37-.17.56-.09.94.41 2.02.64 3.18.64a7.75 7.75 0 007.03-10.68.57.57 0 00-.09-.18l-.5-.53a.75.75 0 00-.39-.24l-.51-.14-.9-.23A7.75 7.75 0 0118.7 12.25z" />
+                                d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
                         </svg>
                     </a>
                 </div>

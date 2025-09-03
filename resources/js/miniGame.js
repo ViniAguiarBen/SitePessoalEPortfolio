@@ -127,6 +127,21 @@ export function initMiniGame(canvasId = 'mini-game') {
         }
     }
 
+    // I18N text store
+    const i18n = {
+        introTitle: 'Clique para Jogar',
+        introSub: 'Use as setas do teclado',
+        overTitle: 'Game Over',
+        overSub: 'Clique para reiniciar',
+    };
+    // expose i18n setter for languageToggle
+    window.MINIGAME_I18N = {
+        setTexts: (texts) => {
+            Object.assign(i18n, texts);
+            if (!state.running && !state.gameOver) drawIntro();
+        }
+    };
+
     function draw() {
         const W = canvas.width / dpr, H = canvas.height / dpr;
         ctx.clearRect(0, 0, W, H);
@@ -166,17 +181,17 @@ export function initMiniGame(canvasId = 'mini-game') {
             const maxWidth = Math.max(60, (W) - padding * 2);
             // Título
             let titleSize = Math.max(12, Math.floor(H * 0.18));
-            titleSize = fitFontSize('Game Over', titleSize, maxWidth, 12, '700');
+            titleSize = fitFontSize(i18n.overTitle, titleSize, maxWidth, 12, '700');
             // Subtítulo
             let subSize = Math.max(10, Math.floor(H * 0.12));
-            subSize = fitFontSize('Clique para reiniciar', subSize, maxWidth, 10, '600');
+            subSize = fitFontSize(i18n.overSub, subSize, maxWidth, 10, '600');
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             const centerY = H / 2;
             ctx.font = `700 ${titleSize}px Inter, sans-serif`;
-            ctx.fillText('Game Over', W / 2, centerY - titleSize * 0.6);
+            ctx.fillText(i18n.overTitle, W / 2, centerY - titleSize * 0.6);
             ctx.font = `600 ${subSize}px Inter, sans-serif`;
-            ctx.fillText('Clique para reiniciar', W / 2, centerY + subSize * 0.2);
+            ctx.fillText(i18n.overSub, W / 2, centerY + subSize * 0.2);
         }
     }
 
@@ -271,17 +286,17 @@ export function initMiniGame(canvasId = 'mini-game') {
         const maxWidth = Math.max(80, W - padding * 2);
         // Duas linhas: título + instrução
         let titleSize = Math.max(12, Math.floor(H * 0.18));
-        titleSize = fitFontSize('Clique para Jogar', titleSize, maxWidth, 12, '700');
+        titleSize = fitFontSize(i18n.introTitle, titleSize, maxWidth, 12, '700');
         let subSize = Math.max(10, Math.floor(H * 0.12));
-        subSize = fitFontSize('Use as setas do teclado', subSize, maxWidth, 10, '600');
+        subSize = fitFontSize(i18n.introSub, subSize, maxWidth, 10, '600');
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = getAccent();
         const centerY = H / 2;
         ctx.font = `700 ${titleSize}px Inter, sans-serif`;
-        ctx.fillText('Clique para Jogar', W / 2, centerY - titleSize * 0.6);
+        ctx.fillText(i18n.introTitle, W / 2, centerY - titleSize * 0.6);
         ctx.font = `600 ${subSize}px Inter, sans-serif`;
-        ctx.fillText('Use as setas do teclado', W / 2, centerY + subSize * 0.2);
+        ctx.fillText(i18n.introSub, W / 2, centerY + subSize * 0.2);
     }
 
     drawIntro();
