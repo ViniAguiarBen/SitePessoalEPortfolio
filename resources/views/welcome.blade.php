@@ -127,7 +127,7 @@
                 class="motion-card mx-auto w-full md:w-auto rounded-xl border border-gray-700 dark:border-gray-300 h-full p-8 text-start flex flex-col backdrop-blur-sm">
                 <h3 class="text-2xl font-semibold mb-2">Conexões</h3>
                 <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Portfólios, interesses e contato — tudo em um só lugar.</p>
-                <div class="relative flex-1 min-h-40 rounded-lg border border-dashed border-gray-700 dark:border-gray-300 overflow-hidden">
+                <div class="relative h-40 md:h-48 rounded-lg border border-dashed border-gray-700 dark:border-gray-300 overflow-hidden">
                     <canvas id="mini-game" class="absolute inset-0 w-full h-full"></canvas>
                 </div>
                 <div class="mt-4 flex items-center justify-between">

@@ -1,4 +1,4 @@
-// Mini game: nave esquiva partículas. Setas ou WASD movem, clique/touch gera boost.
+// Mini game: nave esquiva partículas. Setas movem, clique inicia/boost.
 
 export function initMiniGame(canvasId = 'mini-game') {
     const canvas = document.getElementById(canvasId);
@@ -6,63 +6,96 @@ export function initMiniGame(canvasId = 'mini-game') {
 
     const ctx = canvas.getContext('2d');
 
-    // Resize to element size
-    function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = Math.max(200, Math.floor(rect.width));
-        canvas.height = Math.max(160, Math.floor(rect.height));
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    const CONFIG = {
+        spawnBaseMs: 500,
+        spawnMinMs: 260,
+        maxParticles: 24,
+        speedMin: 0.9,
+        speedMax: 1.6,
+        accel: 0.2,
+        friction: 0.93
+    };
 
+    // device pixel ratio para nitidez
+    let dpr = Math.max(1, Math.floor(window.devicePixelRatio || 1));
+
+    // estado do jogo (declarado antes de resizeCanvas para evitar referência antes de inicialização)
     const state = {
         player: { x: 60, y: 60, r: 10, vx: 0, vy: 0 },
         keys: new Set(),
         particles: [],
         lastSpawn: 0,
         gameOver: false,
+        running: false,
         t: 0
     };
 
+    // Resize to element size (CSS px), ajustando resolução física por dpr
+    function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.max(1, Math.floor(window.devicePixelRatio || 1));
+        // CSS size
+        canvas.style.width = `${Math.floor(rect.width)}px`;
+        canvas.style.height = `${Math.floor(rect.height)}px`;
+        // Physical pixels
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(140 * dpr, Math.floor(rect.height * dpr));
+        // Normalize coordinate system to CSS pixels
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // reposiciona o player ao centro quando o jogo ainda não começou
+        if (!state.running && !state.gameOver) {
+            state.player.x = getW() / 2;
+            state.player.y = getH() / 2;
+        }
+    }
+    resizeCanvas();
+    window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (!state.running && !state.gameOver) drawIntro();
+    });
+
+
+
     function spawnParticle() {
-        const speed = 1.2 + Math.random() * 1.5;
+        if (state.particles.length >= CONFIG.maxParticles) return;
+        const speed = CONFIG.speedMin + Math.random() * (CONFIG.speedMax - CONFIG.speedMin);
         const side = Math.floor(Math.random() * 4);
         let x, y, vx, vy;
         const margin = 10;
         switch (side) {
             case 0: // left
-                x = -margin; y = Math.random() * canvas.height; vx = speed; vy = (Math.random() - 0.5) * speed;
+                x = -margin; y = Math.random() * getH(); vx = speed; vy = (Math.random() - 0.5) * speed;
                 break;
             case 1: // right
-                x = canvas.width + margin; y = Math.random() * canvas.height; vx = -speed; vy = (Math.random() - 0.5) * speed;
+                x = getW() + margin; y = Math.random() * getH(); vx = -speed; vy = (Math.random() - 0.5) * speed;
                 break;
             case 2: // top
-                x = Math.random() * canvas.width; y = -margin; vx = (Math.random() - 0.5) * speed; vy = speed;
+                x = Math.random() * getW(); y = -margin; vx = (Math.random() - 0.5) * speed; vy = speed;
                 break;
             default: // bottom
-                x = Math.random() * canvas.width; y = canvas.height + margin; vx = (Math.random() - 0.5) * speed; vy = -speed;
+                x = Math.random() * getW(); y = getH() + margin; vx = (Math.random() - 0.5) * speed; vy = -speed;
         }
-        state.particles.push({ x, y, vx, vy, r: 4 + Math.random() * 3 });
+        state.particles.push({ x, y, vx, vy, r: 4 + Math.random() * 2 });
     }
 
     function handleInput() {
-        const acc = 0.2;
-        if (state.keys.has('ArrowLeft') || state.keys.has('a')) state.player.vx -= acc;
-        if (state.keys.has('ArrowRight') || state.keys.has('d')) state.player.vx += acc;
-        if (state.keys.has('ArrowUp') || state.keys.has('w')) state.player.vy -= acc;
-        if (state.keys.has('ArrowDown') || state.keys.has('s')) state.player.vy += acc;
+        const acc = CONFIG.accel;
+        if (state.keys.has('arrowleft')) state.player.vx -= acc;
+        if (state.keys.has('arrowright')) state.player.vx += acc;
+        if (state.keys.has('arrowup')) state.player.vy -= acc;
+        if (state.keys.has('arrowdown')) state.player.vy += acc;
 
         // friction
-        state.player.vx *= 0.95;
-        state.player.vy *= 0.95;
+        state.player.vx *= CONFIG.friction;
+        state.player.vy *= CONFIG.friction;
     }
 
     function update(dt) {
         state.t += dt;
         handleInput();
 
-        // spawn rate increases slightly over time
-        if (state.t - state.lastSpawn > Math.max(220 - state.t * 0.02, 60)) {
+        // spawn rate (reduzido) aumenta suavemente ao longo do tempo
+        if (state.t - state.lastSpawn > Math.max(CONFIG.spawnMinMs, CONFIG.spawnBaseMs - state.t * 0.015)) {
             spawnParticle();
             state.lastSpawn = state.t;
         }
@@ -71,8 +104,8 @@ export function initMiniGame(canvasId = 'mini-game') {
         state.player.x += state.player.vx;
         state.player.y += state.player.vy;
         // clamp to bounds
-        state.player.x = Math.max(state.player.r, Math.min(canvas.width - state.player.r, state.player.x));
-        state.player.y = Math.max(state.player.r, Math.min(canvas.height - state.player.r, state.player.y));
+        state.player.x = Math.max(state.player.r, Math.min(getW() - state.player.r, state.player.x));
+        state.player.y = Math.max(state.player.r, Math.min(getH() - state.player.r, state.player.y));
 
         // move particles
         for (const p of state.particles) {
@@ -80,7 +113,7 @@ export function initMiniGame(canvasId = 'mini-game') {
             p.y += p.vy;
         }
         // remove offscreen
-        state.particles = state.particles.filter(p => p.x >= -20 && p.x <= canvas.width + 20 && p.y >= -20 && p.y <= canvas.height + 20);
+        state.particles = state.particles.filter(p => p.x >= -20 && p.x <= getW() + 20 && p.y >= -20 && p.y <= getH() + 20);
 
         // collisions
         for (const p of state.particles) {
@@ -95,16 +128,17 @@ export function initMiniGame(canvasId = 'mini-game') {
     }
 
     function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const W = canvas.width / dpr, H = canvas.height / dpr;
+        ctx.clearRect(0, 0, W, H);
         // grid background for tech feel
         ctx.save();
         ctx.globalAlpha = 0.15;
         const step = 16;
-        for (let x = 0; x < canvas.width; x += step) {
-            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.strokeStyle = getColor(); ctx.stroke();
+        for (let x = 0; x < W; x += step) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.strokeStyle = getColor(); ctx.stroke();
         }
-        for (let y = 0; y < canvas.height; y += step) {
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.strokeStyle = getColor(); ctx.stroke();
+        for (let y = 0; y < H; y += step) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.strokeStyle = getColor(); ctx.stroke();
         }
         ctx.restore();
 
@@ -119,16 +153,30 @@ export function initMiniGame(canvasId = 'mini-game') {
         // player
         ctx.beginPath();
         ctx.arc(state.player.x, state.player.y, state.player.r, 0, Math.PI * 2);
-        ctx.fillStyle = getAccent();
+        ctx.fillStyle = getPlayerColor();
         ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = getAccent();
+        ctx.stroke();
 
         if (state.gameOver) {
             ctx.fillStyle = getAccent();
-            ctx.globalAlpha = 0.9;
-            ctx.font = 'bold 16px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('Game Over — clique para reiniciar', canvas.width / 2, canvas.height / 2);
             ctx.globalAlpha = 1;
+            const padding = 12;
+            const maxWidth = Math.max(60, (W) - padding * 2);
+            // Título
+            let titleSize = Math.max(12, Math.floor(H * 0.18));
+            titleSize = fitFontSize('Game Over', titleSize, maxWidth, 12, '700');
+            // Subtítulo
+            let subSize = Math.max(10, Math.floor(H * 0.12));
+            subSize = fitFontSize('Clique para reiniciar', subSize, maxWidth, 10, '600');
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const centerY = H / 2;
+            ctx.font = `700 ${titleSize}px Inter, sans-serif`;
+            ctx.fillText('Game Over', W / 2, centerY - titleSize * 0.6);
+            ctx.font = `600 ${subSize}px Inter, sans-serif`;
+            ctx.fillText('Clique para reiniciar', W / 2, centerY + subSize * 0.2);
         }
     }
 
@@ -140,7 +188,9 @@ export function initMiniGame(canvasId = 'mini-game') {
         if (!state.gameOver) update(dt);
         draw();
 
-        req = requestAnimationFrame(loop);
+        if (!state.gameOver) {
+            req = requestAnimationFrame(loop);
+        }
     }
 
     function getColor() {
@@ -149,16 +199,23 @@ export function initMiniGame(canvasId = 'mini-game') {
     function getAccent() {
         return document.documentElement.classList.contains('dark') ? '#a3e635' : '#111827';
     }
+    function getPlayerColor() {
+        // cor distinta para o personagem
+        return document.documentElement.classList.contains('dark') ? '#22d3ee' : '#0ea5e9';
+    }
+    function getW() { return canvas.width / dpr; }
+    function getH() { return canvas.height / dpr; }
 
     // input
-    const down = (e) => state.keys.add((e.key || '').toLowerCase());
-    const up = (e) => state.keys.delete((e.key || '').toLowerCase());
+    const down = (e) => { if (!state.running) return; state.keys.add((e.key || '').toLowerCase()); };
+    const up = (e) => { if (!state.running) return; state.keys.delete((e.key || '').toLowerCase()); };
     window.addEventListener('keydown', down);
     window.addEventListener('keyup', up);
-    canvas.addEventListener('mousedown', boost);
-    canvas.addEventListener('touchstart', boost, { passive: true });
+    canvas.addEventListener('mousedown', onPointer);
+    canvas.addEventListener('touchstart', onPointer, { passive: true });
 
     function boost() {
+        if (!state.running || state.gameOver) return;
         state.player.vx *= 0.5; state.player.vy *= 0.5;
         // radial push to particles
         for (const p of state.particles) {
@@ -170,16 +227,66 @@ export function initMiniGame(canvasId = 'mini-game') {
         }
     }
 
+    function onPointer() {
+        if (!state.running && !state.gameOver) {
+            startGame();
+            return;
+        }
+        if (state.gameOver) {
+            restart();
+            return;
+        }
+        boost();
+    }
+
     function restart() {
         state.particles = [];
-        state.player.x = canvas.width / 2;
-        state.player.y = canvas.height / 2;
+        state.player.x = getW() / 2;
+        state.player.y = getH() / 2;
         state.player.vx = 0; state.player.vy = 0;
-        state.t = 0; state.lastSpawn = 0; state.gameOver = false;
+        state.t = 0; state.lastSpawn = 0; state.gameOver = false; state.running = true;
+        req = requestAnimationFrame(loop);
     }
-    canvas.addEventListener('click', () => { if (state.gameOver) restart(); });
+    function startGame() {
+        state.running = true;
+        restart();
+    }
 
-    let req = requestAnimationFrame(loop);
+    // Intro screen
+    function drawIntro() {
+        const W = canvas.width / dpr, H = canvas.height / dpr;
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        ctx.globalAlpha = 0.15;
+        const step = 16;
+        for (let x = 0; x < W; x += step) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.strokeStyle = getColor(); ctx.stroke();
+        }
+        for (let y = 0; y < H; y += step) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.strokeStyle = getColor(); ctx.stroke();
+        }
+        ctx.restore();
+
+        const padding = 16;
+        const maxWidth = Math.max(80, W - padding * 2);
+        // Duas linhas: título + instrução
+        let titleSize = Math.max(12, Math.floor(H * 0.18));
+        titleSize = fitFontSize('Clique para Jogar', titleSize, maxWidth, 12, '700');
+        let subSize = Math.max(10, Math.floor(H * 0.12));
+        subSize = fitFontSize('Use as setas do teclado', subSize, maxWidth, 10, '600');
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = getAccent();
+        const centerY = H / 2;
+        ctx.font = `700 ${titleSize}px Inter, sans-serif`;
+        ctx.fillText('Clique para Jogar', W / 2, centerY - titleSize * 0.6);
+        ctx.font = `600 ${subSize}px Inter, sans-serif`;
+        ctx.fillText('Use as setas do teclado', W / 2, centerY + subSize * 0.2);
+    }
+
+    drawIntro();
+
+    let req = null;
 
     // return destroy function
     return () => {
@@ -187,9 +294,22 @@ export function initMiniGame(canvasId = 'mini-game') {
         window.removeEventListener('resize', resizeCanvas);
         window.removeEventListener('keydown', down);
         window.removeEventListener('keyup', up);
-        canvas.removeEventListener('mousedown', boost);
-        canvas.removeEventListener('touchstart', boost);
+        canvas.removeEventListener('mousedown', onPointer);
+        canvas.removeEventListener('touchstart', onPointer);
     };
+}
+
+// ajusta tipografia para caber em maxWidth mantendo mínimo
+function fitFontSize(text, targetSize, maxWidth, minSize, weight) {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    let size = Math.max(minSize, targetSize);
+    ctx.font = `${weight} ${size}px Inter, sans-serif`;
+    let width = ctx.measureText(text).width;
+    if (width > maxWidth) {
+        size = Math.max(minSize, Math.floor(size * (maxWidth / width)));
+    }
+    return size;
 }
 
 
